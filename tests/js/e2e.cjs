@@ -11,7 +11,20 @@
 
 const assert = require('assert');
 const http = require('http');
-const puppeteer = require(process.env.CUTLINE_PUPPETEER || '/home/umar/Projects/content/pipeline/engines/experiments/hyperframes/node_modules/puppeteer-core');
+
+function loadPuppeteer() {
+  const candidates = [
+    process.env.CUTLINE_PUPPETEER,
+    'puppeteer-core',
+    './node_modules/puppeteer-core',
+    './node_modules/hyperframes/node_modules/puppeteer-core',
+  ].filter(Boolean);
+  for (const name of candidates) {
+    try { return require(name); } catch (_) { /* try the next one */ }
+  }
+  throw new Error('puppeteer-core not found. Run `npm install --no-save puppeteer-core` or set CUTLINE_PUPPETEER.');
+}
+const puppeteer = loadPuppeteer();
 
 const BASE = process.env.CUTLINE_URL;
 const CHROME = process.env.CUTLINE_CHROMIUM || '/usr/bin/chromium';

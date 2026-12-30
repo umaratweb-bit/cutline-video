@@ -276,7 +276,7 @@ def main():
     report = None
     if args.render:
         print("[4/4] Rendering the 60 fps MP4 (handoff gate -> HyperFrames -> loudness) ...")
-        _, report = pcli("gaming", "render", "-o", final)
+        _, report = pcli("gaming", "render", "-o", final, "--json")
         print(f"      rendered: {final}")
         print(f"      canvas: {report.get('canvas')}  duration_ms: {report.get('duration_ms')}  "
               f"size: {report.get('size_bytes')} bytes")

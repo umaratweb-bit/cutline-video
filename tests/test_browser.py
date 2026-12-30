@@ -15,13 +15,19 @@ from helpers import TempProjectCase, build_basic_project
 from cutline import operations
 from cutline.server import create_server
 
-PUPPETEER = Path(__file__).resolve().parents[3] / "pipeline" / "engines" / "experiments" / "hyperframes" / "node_modules" / "puppeteer-core"
-CHROMIUM = Path("/usr/bin/chromium")
+ROOT = Path(__file__).resolve().parents[1]
+PUPPETEER_CANDIDATES = [
+    ROOT / "node_modules" / "puppeteer-core",
+    ROOT / "node_modules" / "hyperframes" / "node_modules" / "puppeteer-core",
+    Path(__file__).resolve().parents[3] / "pipeline" / "engines" / "experiments" / "hyperframes" / "node_modules" / "puppeteer-core",
+]
+PUPPETEER = next((p for p in PUPPETEER_CANDIDATES if p.exists()), None)
+CHROMIUM = Path(os.environ.get("CHROME_PATH") or "/usr/bin/chromium")
 NODE = shutil.which("node")
 E2E_SCRIPT = Path(__file__).resolve().parent / "js" / "e2e.cjs"
 
 
-@unittest.skipUnless(NODE and CHROMIUM.is_file() and PUPPETEER.exists(), "node, chromium, or puppeteer-core unavailable")
+@unittest.skipUnless(NODE and CHROMIUM.is_file() and PUPPETEER is not None, "node, chromium, or puppeteer-core unavailable")
 class BrowserE2ETests(TempProjectCase):
     def setUp(self):
         super().setUp()

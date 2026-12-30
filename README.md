@@ -208,9 +208,8 @@ my-short/
 ## Tests
 
 ```sh
-PYTHONPATH=. .venv/bin/python -m pytest -q
-# or stdlib unittest:
 PYTHONPATH=. .venv/bin/python -m unittest discover -s tests -v
+# pytest also works: .venv/bin/pip install pytest && PYTHONPATH=. .venv/bin/python -m pytest -q
 ```
 
 `tests/test_gaming.py` covers the gaming pipeline (tokens, SFX onset alignment
