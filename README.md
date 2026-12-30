@@ -132,6 +132,10 @@ lighting to use and where each sound effect goes, then builds, checks and
 renders. `gaming new` also copies the skill (and the SFX pack) into every piece
 so the piece is self-contained.
 
+An AI agent that opens the repo also finds `AGENTS.md` at the root. It says to
+run the installer, read `skills/cutline-gaming/SKILL.md`, ask the creator before
+choosing, check the edit, and render only after approval.
+
 Skill pack contents:
 
 | File | What it covers |
