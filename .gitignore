@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Node / HyperFrames
+node_modules/
+
+# Cutline caches and backups
+**/.cutline/cache/
+**/.cutline/backups/
+**/.cutline/.lock
+**/.cutline/scan/
+**/.cutline/sheet/
+
+# Demo output
+examples/gaming-demo/out/
+
+# OS noise
+.DS_Store
+Thumbs.db

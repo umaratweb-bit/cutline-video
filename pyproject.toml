@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cutline-video"
+version = "0.3.0"
+description = "Agent-first video editor: inspect, edit and check video at millisecond precision, with a gaming edit pipeline and skill pack"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Umar" }]
+keywords = ["video", "editing", "gaming", "agent", "hyperframes", "shorts"]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+transcribe = [
+    "faster-whisper>=1.0",
+]
+
+[project.scripts]
+cutline = "cutline.cli:main"
+
+[tool.setuptools]
+packages = ["cutline", "cutline.adapters"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+cutline = ["web/*", "adapters/*"]

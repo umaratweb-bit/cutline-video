@@ -1,0 +1,8 @@
+{
+  "name": "cutline-workspace",
+  "private": true,
+  "description": "Local HyperFrames engine for Cutline still-frame checks and rendering",
+  "dependencies": {
+    "hyperframes": "0.10.46"
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "engine": "edge",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "sentence_pause": 0.32,
+  "paragraph_pause": 0.55,
+  "audio": "vo.mp3",
+  "audio_duration": 119.52,
+  "total": 119.52,
+  "paragraphs": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 17.424,
+      "duration": 17.424,
+      "text": "Every video edit starts the same way. Render, wait, watch, wince, and repeat. The timeline hides behind a progress bar, and most of that time is spent guessing. What if you could inspect the cut, fix the caption, and prove the sync without rendering a single frame?",
+      "sentences": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 2.376,
+          "duration": 2.376,
+          "text": "Every video edit starts the same way."
+        },
+        {
+          "index": 1,
+          "start": 2.696,
+          "end": 6.224,
+          "duration": 3.528,
+          "text": "Render, wait, watch, wince, and repeat."
+        },
+        {
+          "index": 2,
+          "start": 6.544,
+          "end": 11.392,
+          "duration": 4.848,
+          "text": "The timeline hides behind a progress bar, and most of that time is spent guessing."
+        },
+        {
+          "index": 3,
+          "start": 11.712,
+          "end": 17.424,
+          "duration": 5.712,
+          "text": "What if you could inspect the cut, fix the caption, and prove the sync without rendering a single frame?"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "start": 17.974,
+      "end": 40.974,
+      "duration": 23.0,
+      "text": "A video is already a set of instructions. A composition, a duration, a handful of motion tweens, and one audio track. Cutline treats those instructions as the source of truth. It keeps a sidecar state, indexes every scene and tween, and asks the engine for stills, never a movie. No silent drift, and no guessing which line moved the frame.",
+      "sentences": [
+        {
+          "index": 0,
+          "start": 17.974,
+          "end": 20.902,
+          "duration": 2.928,
+          "text": "A video is already a set of instructions."
+        },
+        {
+          "index": 1,
+          "start": 21.222,
+          "end": 26.454,
+          "duration": 5.232,
+          "text": "A composition, a duration, a handful of motion tweens, and one audio track."
+        },
+        {
+          "index": 2,
+          "start": 26.774,
+          "end": 29.966,
+          "duration": 3.192,
+          "text": "Cutline treats those instructions as the source of truth."
+        },
+        {
+          "index": 3,
+          "start": 30.286,
+          "end": 37.03,
+          "duration": 6.744,
+          "text": "It keeps a sidecar state, indexes every scene and tween, and asks the engine for stills, never a movie."
+        },
+        {
+          "index": 4,
+          "start": 37.35,
+          "end": 40.974,
+          "duration": 3.624,
+          "text": "No silent drift, and no guessing which line moved the frame."
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 41.524,
+      "end": 68.916,
+      "duration": 27.392,
+      "text": "Speech becomes a word grid with real timestamps. Captions are grouped into short, readable cues, then a managed layer writes them into the composition between explicit markers. Pop-ups anchor to the words that trigger them. Before anything is saved, geometry checks the boxes, so a caption and a callout cannot quietly land on the same pixels. At any millisecond, the agent can ask what is active and get the exact code line behind it.",
+      "sentences": [
+        {
+          "index": 0,
+          "start": 41.524,
+          "end": 44.548,
+          "duration": 3.024,
+          "text": "Speech becomes a word grid with real timestamps."
+        },
+        {
+          "index": 1,
+          "start": 44.868,
+          "end": 52.164,
+          "duration": 7.296,
+          "text": "Captions are grouped into short, readable cues, then a managed layer writes them into the composition between explicit markers."
+        },
+        {
+          "index": 2,
+          "start": 52.484,
+          "end": 55.028,
+          "duration": 2.544,
+          "text": "Pop-ups anchor to the words that trigger them."
+        },
+        {
+          "index": 3,
+          "start": 55.348,
+          "end": 63.004,
+          "duration": 7.656,
+          "text": "Before anything is saved, geometry checks the boxes, so a caption and a callout cannot quietly land on the same pixels."
+        },
+        {
+          "index": 4,
+          "start": 63.324,
+          "end": 68.916,
+          "duration": 5.592,
+          "text": "At any millisecond, the agent can ask what is active and get the exact code line behind it."
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 69.466,
+      "end": 95.106,
+      "duration": 25.64,
+      "text": "When a person sees something the agent cannot, they stop the frame, circle the problem, and leave a note. The inspector turns that gesture into composition coordinates and a time rounded to one tenth of a second. The agent reads the note, edits the state, and the managed layer is rebuilt. Every applied change is guarded by hashes, and one click undoes it. Nothing is lost, and nothing is overwritten in the dark.",
+      "sentences": [
+        {
+          "index": 0,
+          "start": 69.466,
+          "end": 75.658,
+          "duration": 6.192,
+          "text": "When a person sees something the agent cannot, they stop the frame, circle the problem, and leave a note."
+        },
+        {
+          "index": 1,
+          "start": 75.978,
+          "end": 81.858,
+          "duration": 5.88,
+          "text": "The inspector turns that gesture into composition coordinates and a time rounded to one tenth of a second."
+        },
+        {
+          "index": 2,
+          "start": 82.178,
+          "end": 86.906,
+          "duration": 4.728,
+          "text": "The agent reads the note, edits the state, and the managed layer is rebuilt."
+        },
+        {
+          "index": 3,
+          "start": 87.226,
+          "end": 91.45,
+          "duration": 4.224,
+          "text": "Every applied change is guarded by hashes, and one click undoes it."
+        },
+        {
+          "index": 4,
+          "start": 91.77,
+          "end": 95.106,
+          "duration": 3.336,
+          "text": "Nothing is lost, and nothing is overwritten in the dark."
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 95.656,
+      "end": 119.52,
+      "duration": 23.864,
+      "text": "Only when the checks are clean, and a human has approved the cut, does the render command unlock. The video is the last artifact, not the workspace. Fewer loops, faster fixes, and an edit that stays legible to the agent and to the person holding the pen. The edit becomes a conversation with evidence, not a slot machine. Inspect, correct, prove, then render.",
+      "sentences": [
+        {
+          "index": 0,
+          "start": 95.656,
+          "end": 101.176,
+          "duration": 5.52,
+          "text": "Only when the checks are clean, and a human has approved the cut, does the render command unlock."
+        },
+        {
+          "index": 1,
+          "start": 101.496,
+          "end": 105.12,
+          "duration": 3.624,
+          "text": "The video is the last artifact, not the workspace."
+        },
+        {
+          "index": 2,
+          "start": 105.44,
+          "end": 111.728,
+          "duration": 6.288,
+          "text": "Fewer loops, faster fixes, and an edit that stays legible to the agent and to the person holding the pen."
+        },
+        {
+          "index": 3,
+          "start": 112.048,
+          "end": 115.96,
+          "duration": 3.912,
+          "text": "The edit becomes a conversation with evidence, not a slot machine."
+        },
+        {
+          "index": 4,
+          "start": 116.28,
+          "end": 119.52,
+          "duration": 3.24,
+          "text": "Inspect, correct, prove, then render."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2419 @@
+{
+  "version": 1,
+  "revision": 16,
+  "updated_at": "2026-12-29T10:56:36Z",
+  "captions": {
+    "enabled": true,
+    "max_chars": 86,
+    "style": {
+      "font_size": 46,
+      "line_height": 1.24,
+      "font_weight": 800,
+      "color": "#ffd84d",
+      "background": "rgba(12,12,14,0.86)",
+      "border": "2px solid rgba(255,216,77,0.28)",
+      "radius": 16,
+      "padding_x": 30,
+      "padding_y": 14,
+      "bottom_margin": 62,
+      "max_width_ratio": 0.8,
+      "max_lines": 2,
+      "letter_spacing": "0.005em"
+    },
+    "cues": [
+      {
+        "id": "c1",
+        "start_ms": 0,
+        "end_ms": 1960,
+        "text": "Every video edit starts the same way.",
+        "words": [
+          {
+            "id": "w0001",
+            "text": "Every",
+            "start_ms": 0,
+            "end_ms": 400
+          },
+          {
+            "id": "w0002",
+            "text": "video",
+            "start_ms": 400,
+            "end_ms": 740
+          },
+          {
+            "id": "w0003",
+            "text": "edit",
+            "start_ms": 740,
+            "end_ms": 980
+          },
+          {
+            "id": "w0004",
+            "text": "starts",
+            "start_ms": 980,
+            "end_ms": 1200
+          },
+          {
+            "id": "w0005",
+            "text": "the",
+            "start_ms": 1200,
+            "end_ms": 1440
+          },
+          {
+            "id": "w0006",
+            "text": "same",
+            "start_ms": 1440,
+            "end_ms": 1660
+          },
+          {
+            "id": "w0007",
+            "text": "way.",
+            "start_ms": 1660,
+            "end_ms": 1960
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "start_ms": 2820,
+        "end_ms": 5600,
+        "text": "Render, wait, watch, wince, and repeat.",
+        "words": [
+          {
+            "id": "w0008",
+            "text": "Render,",
+            "start_ms": 2820,
+            "end_ms": 3040
+          },
+          {
+            "id": "w0009",
+            "text": "wait,",
+            "start_ms": 3480,
+            "end_ms": 3660
+          },
+          {
+            "id": "w0010",
+            "text": "watch,",
+            "start_ms": 4100,
+            "end_ms": 4360
+          },
+          {
+            "id": "w0011",
+            "text": "wince,",
+            "start_ms": 4860,
+            "end_ms": 5000
+          },
+          {
+            "id": "w0012",
+            "text": "and",
+            "start_ms": 5300,
+            "end_ms": 5400
+          },
+          {
+            "id": "w0013",
+            "text": "repeat.",
+            "start_ms": 5400,
+            "end_ms": 5600
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "start_ms": 6820,
+        "end_ms": 10840,
+        "text": "The timeline hides behind a progress bar, and most of that time is spent guessing.",
+        "words": [
+          {
+            "id": "w0014",
+            "text": "The",
+            "start_ms": 6820,
+            "end_ms": 6840
+          },
+          {
+            "id": "w0015",
+            "text": "timeline",
+            "start_ms": 6840,
+            "end_ms": 7100
+          },
+          {
+            "id": "w0016",
+            "text": "hides",
+            "start_ms": 7100,
+            "end_ms": 7560
+          },
+          {
+            "id": "w0017",
+            "text": "behind",
+            "start_ms": 7560,
+            "end_ms": 7980
+          },
+          {
+            "id": "w0018",
+            "text": "a",
+            "start_ms": 7980,
+            "end_ms": 8180
+          },
+          {
+            "id": "w0019",
+            "text": "progress",
+            "start_ms": 8180,
+            "end_ms": 8400
+          },
+          {
+            "id": "w0020",
+            "text": "bar,",
+            "start_ms": 8400,
+            "end_ms": 8840
+          },
+          {
+            "id": "w0021",
+            "text": "and",
+            "start_ms": 9200,
+            "end_ms": 9380
+          },
+          {
+            "id": "w0022",
+            "text": "most",
+            "start_ms": 9380,
+            "end_ms": 9580
+          },
+          {
+            "id": "w0023",
+            "text": "of",
+            "start_ms": 9580,
+            "end_ms": 9760
+          },
+          {
+            "id": "w0024",
+            "text": "that",
+            "start_ms": 9760,
+            "end_ms": 9880
+          },
+          {
+            "id": "w0025",
+            "text": "time",
+            "start_ms": 9880,
+            "end_ms": 10160
+          },
+          {
+            "id": "w0026",
+            "text": "is",
+            "start_ms": 10160,
+            "end_ms": 10320
+          },
+          {
+            "id": "w0027",
+            "text": "spent",
+            "start_ms": 10320,
+            "end_ms": 10520
+          },
+          {
+            "id": "w0028",
+            "text": "guessing.",
+            "start_ms": 10520,
+            "end_ms": 10840
+          }
+        ]
+      },
+      {
+        "id": "c4",
+        "start_ms": 11880,
+        "end_ms": 14260,
+        "text": "What if you could inspect the cut, fix the caption,",
+        "words": [
+          {
+            "id": "w0029",
+            "text": "What",
+            "start_ms": 11880,
+            "end_ms": 12020
+          },
+          {
+            "id": "w0030",
+            "text": "if",
+            "start_ms": 12020,
+            "end_ms": 12120
+          },
+          {
+            "id": "w0031",
+            "text": "you",
+            "start_ms": 12120,
+            "end_ms": 12260
+          },
+          {
+            "id": "w0032",
+            "text": "could",
+            "start_ms": 12260,
+            "end_ms": 12380
+          },
+          {
+            "id": "w0033",
+            "text": "inspect",
+            "start_ms": 12380,
+            "end_ms": 12700
+          },
+          {
+            "id": "w0034",
+            "text": "the",
+            "start_ms": 12700,
+            "end_ms": 12960
+          },
+          {
+            "id": "w0035",
+            "text": "cut,",
+            "start_ms": 12960,
+            "end_ms": 13160
+          },
+          {
+            "id": "w0036",
+            "text": "fix",
+            "start_ms": 13580,
+            "end_ms": 13760
+          },
+          {
+            "id": "w0037",
+            "text": "the",
+            "start_ms": 13760,
+            "end_ms": 13960
+          },
+          {
+            "id": "w0038",
+            "text": "caption,",
+            "start_ms": 13960,
+            "end_ms": 14260
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "start_ms": 14840,
+        "end_ms": 16920,
+        "text": "and prove the sync without rendering a single frame?",
+        "words": [
+          {
+            "id": "w0039",
+            "text": "and",
+            "start_ms": 14840,
+            "end_ms": 14860
+          },
+          {
+            "id": "w0040",
+            "text": "prove",
+            "start_ms": 14860,
+            "end_ms": 15080
+          },
+          {
+            "id": "w0041",
+            "text": "the",
+            "start_ms": 15080,
+            "end_ms": 15260
+          },
+          {
+            "id": "w0042",
+            "text": "sync",
+            "start_ms": 15260,
+            "end_ms": 15480
+          },
+          {
+            "id": "w0043",
+            "text": "without",
+            "start_ms": 15480,
+            "end_ms": 15760
+          },
+          {
+            "id": "w0044",
+            "text": "rendering",
+            "start_ms": 15760,
+            "end_ms": 16080
+          },
+          {
+            "id": "w0045",
+            "text": "a",
+            "start_ms": 16080,
+            "end_ms": 16380
+          },
+          {
+            "id": "w0046",
+            "text": "single",
+            "start_ms": 16380,
+            "end_ms": 16620
+          },
+          {
+            "id": "w0047",
+            "text": "frame?",
+            "start_ms": 16620,
+            "end_ms": 16920
+          }
+        ]
+      },
+      {
+        "id": "c6",
+        "start_ms": 18180,
+        "end_ms": 20140,
+        "text": "A video is already a set of instructions.",
+        "words": [
+          {
+            "id": "w0048",
+            "text": "A",
+            "start_ms": 18180,
+            "end_ms": 18260
+          },
+          {
+            "id": "w0049",
+            "text": "video",
+            "start_ms": 18260,
+            "end_ms": 18480
+          },
+          {
+            "id": "w0050",
+            "text": "is",
+            "start_ms": 18480,
+            "end_ms": 18820
+          },
+          {
+            "id": "w0051",
+            "text": "already",
+            "start_ms": 18820,
+            "end_ms": 19220
+          },
+          {
+            "id": "w0052",
+            "text": "a",
+            "start_ms": 19220,
+            "end_ms": 19380
+          },
+          {
+            "id": "w0053",
+            "text": "set",
+            "start_ms": 19380,
+            "end_ms": 19620
+          },
+          {
+            "id": "w0054",
+            "text": "of",
+            "start_ms": 19620,
+            "end_ms": 19740
+          },
+          {
+            "id": "w0055",
+            "text": "instructions.",
+            "start_ms": 19740,
+            "end_ms": 20140
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "start_ms": 21440,
+        "end_ms": 25940,
+        "text": "A composition, a duration, a handful of motion tweens, and one audio track.",
+        "words": [
+          {
+            "id": "w0056",
+            "text": "A",
+            "start_ms": 21440,
+            "end_ms": 21500
+          },
+          {
+            "id": "w0057",
+            "text": "composition,",
+            "start_ms": 21500,
+            "end_ms": 21740
+          },
+          {
+            "id": "w0058",
+            "text": "a",
+            "start_ms": 22540,
+            "end_ms": 22560
+          },
+          {
+            "id": "w0059",
+            "text": "duration,",
+            "start_ms": 22560,
+            "end_ms": 22760
+          },
+          {
+            "id": "w0060",
+            "text": "a",
+            "start_ms": 23320,
+            "end_ms": 23420
+          },
+          {
+            "id": "w0061",
+            "text": "handful",
+            "start_ms": 23420,
+            "end_ms": 23680
+          },
+          {
+            "id": "w0062",
+            "text": "of",
+            "start_ms": 23680,
+            "end_ms": 23960
+          },
+          {
+            "id": "w0063",
+            "text": "motion",
+            "start_ms": 23960,
+            "end_ms": 24180
+          },
+          {
+            "id": "w0064",
+            "text": "tweens,",
+            "start_ms": 24180,
+            "end_ms": 24620
+          },
+          {
+            "id": "w0065",
+            "text": "and",
+            "start_ms": 25080,
+            "end_ms": 25120
+          },
+          {
+            "id": "w0066",
+            "text": "one",
+            "start_ms": 25120,
+            "end_ms": 25320
+          },
+          {
+            "id": "w0067",
+            "text": "audio",
+            "start_ms": 25320,
+            "end_ms": 25580
+          },
+          {
+            "id": "w0068",
+            "text": "track.",
+            "start_ms": 25580,
+            "end_ms": 25940
+          }
+        ]
+      },
+      {
+        "id": "c8",
+        "start_ms": 26720,
+        "end_ms": 29340,
+        "text": "Cutline treats those instructions as the source of truth.",
+        "words": [
+          {
+            "id": "w0069",
+            "text": "Cutline",
+            "start_ms": 26720,
+            "end_ms": 27240
+          },
+          {
+            "id": "w0070",
+            "text": "treats",
+            "start_ms": 27240,
+            "end_ms": 27500
+          },
+          {
+            "id": "w0071",
+            "text": "those",
+            "start_ms": 27500,
+            "end_ms": 27840
+          },
+          {
+            "id": "w0072",
+            "text": "instructions",
+            "start_ms": 27840,
+            "end_ms": 28180
+          },
+          {
+            "id": "w0073",
+            "text": "as",
+            "start_ms": 28180,
+            "end_ms": 28620
+          },
+          {
+            "id": "w0074",
+            "text": "the",
+            "start_ms": 28620,
+            "end_ms": 28720
+          },
+          {
+            "id": "w0075",
+            "text": "source",
+            "start_ms": 28720,
+            "end_ms": 28900
+          },
+          {
+            "id": "w0076",
+            "text": "of",
+            "start_ms": 28900,
+            "end_ms": 29140
+          },
+          {
+            "id": "w0077",
+            "text": "truth.",
+            "start_ms": 29140,
+            "end_ms": 29340
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "start_ms": 30520,
+        "end_ms": 33940,
+        "text": "It keeps a sidecar state, indexes every scene and tween,",
+        "words": [
+          {
+            "id": "w0078",
+            "text": "It",
+            "start_ms": 30520,
+            "end_ms": 30580
+          },
+          {
+            "id": "w0079",
+            "text": "keeps",
+            "start_ms": 30580,
+            "end_ms": 30740
+          },
+          {
+            "id": "w0080",
+            "text": "a",
+            "start_ms": 30740,
+            "end_ms": 30880
+          },
+          {
+            "id": "w0081",
+            "text": "sidecar",
+            "start_ms": 30880,
+            "end_ms": 31340
+          },
+          {
+            "id": "w0082",
+            "text": "state,",
+            "start_ms": 31340,
+            "end_ms": 31680
+          },
+          {
+            "id": "w0083",
+            "text": "indexes",
+            "start_ms": 32060,
+            "end_ms": 32440
+          },
+          {
+            "id": "w0084",
+            "text": "every",
+            "start_ms": 32440,
+            "end_ms": 32900
+          },
+          {
+            "id": "w0085",
+            "text": "scene",
+            "start_ms": 32900,
+            "end_ms": 33280
+          },
+          {
+            "id": "w0086",
+            "text": "and",
+            "start_ms": 33280,
+            "end_ms": 33440
+          },
+          {
+            "id": "w0087",
+            "text": "tween,",
+            "start_ms": 33440,
+            "end_ms": 33940
+          }
+        ]
+      },
+      {
+        "id": "c10",
+        "start_ms": 34280,
+        "end_ms": 36560,
+        "text": "and asks the engine for stills, never a movie.",
+        "words": [
+          {
+            "id": "w0088",
+            "text": "and",
+            "start_ms": 34280,
+            "end_ms": 34380
+          },
+          {
+            "id": "w0089",
+            "text": "asks",
+            "start_ms": 34380,
+            "end_ms": 34600
+          },
+          {
+            "id": "w0090",
+            "text": "the",
+            "start_ms": 34600,
+            "end_ms": 34840
+          },
+          {
+            "id": "w0091",
+            "text": "engine",
+            "start_ms": 34840,
+            "end_ms": 35020
+          },
+          {
+            "id": "w0092",
+            "text": "for",
+            "start_ms": 35020,
+            "end_ms": 35260
+          },
+          {
+            "id": "w0093",
+            "text": "stills,",
+            "start_ms": 35260,
+            "end_ms": 35760
+          },
+          {
+            "id": "w0094",
+            "text": "never",
+            "start_ms": 36040,
+            "end_ms": 36200
+          },
+          {
+            "id": "w0095",
+            "text": "a",
+            "start_ms": 36200,
+            "end_ms": 36340
+          },
+          {
+            "id": "w0096",
+            "text": "movie.",
+            "start_ms": 36340,
+            "end_ms": 36560
+          }
+        ]
+      },
+      {
+        "id": "c11",
+        "start_ms": 37540,
+        "end_ms": 40480,
+        "text": "No silent drift, and no guessing which line moved the frame.",
+        "words": [
+          {
+            "id": "w0097",
+            "text": "No",
+            "start_ms": 37540,
+            "end_ms": 37680
+          },
+          {
+            "id": "w0098",
+            "text": "silent",
+            "start_ms": 37680,
+            "end_ms": 37980
+          },
+          {
+            "id": "w0099",
+            "text": "drift,",
+            "start_ms": 37980,
+            "end_ms": 38240
+          },
+          {
+            "id": "w0100",
+            "text": "and",
+            "start_ms": 38720,
+            "end_ms": 38780
+          },
+          {
+            "id": "w0101",
+            "text": "no",
+            "start_ms": 38780,
+            "end_ms": 38940
+          },
+          {
+            "id": "w0102",
+            "text": "guessing",
+            "start_ms": 38940,
+            "end_ms": 39180
+          },
+          {
+            "id": "w0103",
+            "text": "which",
+            "start_ms": 39180,
+            "end_ms": 39420
+          },
+          {
+            "id": "w0104",
+            "text": "line",
+            "start_ms": 39420,
+            "end_ms": 39700
+          },
+          {
+            "id": "w0105",
+            "text": "moved",
+            "start_ms": 39700,
+            "end_ms": 40000
+          },
+          {
+            "id": "w0106",
+            "text": "the",
+            "start_ms": 40000,
+            "end_ms": 40220
+          },
+          {
+            "id": "w0107",
+            "text": "frame.",
+            "start_ms": 40220,
+            "end_ms": 40480
+          }
+        ]
+      },
+      {
+        "id": "c12",
+        "start_ms": 41480,
+        "end_ms": 44060,
+        "text": "Speech becomes a word grid with real timestamps.",
+        "words": [
+          {
+            "id": "w0108",
+            "text": "Speech",
+            "start_ms": 41480,
+            "end_ms": 42000
+          },
+          {
+            "id": "w0109",
+            "text": "becomes",
+            "start_ms": 42000,
+            "end_ms": 42280
+          },
+          {
+            "id": "w0110",
+            "text": "a",
+            "start_ms": 42280,
+            "end_ms": 42500
+          },
+          {
+            "id": "w0111",
+            "text": "word",
+            "start_ms": 42500,
+            "end_ms": 42720
+          },
+          {
+            "id": "w0112",
+            "text": "grid",
+            "start_ms": 42720,
+            "end_ms": 42940
+          },
+          {
+            "id": "w0113",
+            "text": "with",
+            "start_ms": 42940,
+            "end_ms": 43160
+          },
+          {
+            "id": "w0114",
+            "text": "real",
+            "start_ms": 43160,
+            "end_ms": 43320
+          },
+          {
+            "id": "w0115",
+            "text": "timestamps.",
+            "start_ms": 43320,
+            "end_ms": 44060
+          }
+        ]
+      },
+      {
+        "id": "c13",
+        "start_ms": 44960,
+        "end_ms": 47420,
+        "text": "Captions are grouped into short, readable cues,",
+        "words": [
+          {
+            "id": "w0116",
+            "text": "Captions",
+            "start_ms": 44960,
+            "end_ms": 45460
+          },
+          {
+            "id": "w0117",
+            "text": "are",
+            "start_ms": 45460,
+            "end_ms": 45580
+          },
+          {
+            "id": "w0118",
+            "text": "grouped",
+            "start_ms": 45580,
+            "end_ms": 45800
+          },
+          {
+            "id": "w0119",
+            "text": "into",
+            "start_ms": 45800,
+            "end_ms": 46040
+          },
+          {
+            "id": "w0120",
+            "text": "short,",
+            "start_ms": 46040,
+            "end_ms": 46320
+          },
+          {
+            "id": "w0121",
+            "text": "readable",
+            "start_ms": 46800,
+            "end_ms": 47060
+          },
+          {
+            "id": "w0122",
+            "text": "cues,",
+            "start_ms": 47060,
+            "end_ms": 47420
+          }
+        ]
+      },
+      {
+        "id": "c14",
+        "start_ms": 47940,
+        "end_ms": 51420,
+        "text": "then a managed layer writes them into the composition between explicit markers.",
+        "words": [
+          {
+            "id": "w0123",
+            "text": "then",
+            "start_ms": 47940,
+            "end_ms": 48020
+          },
+          {
+            "id": "w0124",
+            "text": "a",
+            "start_ms": 48020,
+            "end_ms": 48100
+          },
+          {
+            "id": "w0125",
+            "text": "managed",
+            "start_ms": 48100,
+            "end_ms": 48400
+          },
+          {
+            "id": "w0126",
+            "text": "layer",
+            "start_ms": 48400,
+            "end_ms": 48680
+          },
+          {
+            "id": "w0127",
+            "text": "writes",
+            "start_ms": 48680,
+            "end_ms": 48980
+          },
+          {
+            "id": "w0128",
+            "text": "them",
+            "start_ms": 48980,
+            "end_ms": 49240
+          },
+          {
+            "id": "w0129",
+            "text": "into",
+            "start_ms": 49240,
+            "end_ms": 49520
+          },
+          {
+            "id": "w0130",
+            "text": "the",
+            "start_ms": 49520,
+            "end_ms": 49720
+          },
+          {
+            "id": "w0131",
+            "text": "composition",
+            "start_ms": 49720,
+            "end_ms": 50260
+          },
+          {
+            "id": "w0132",
+            "text": "between",
+            "start_ms": 50260,
+            "end_ms": 50680
+          },
+          {
+            "id": "w0133",
+            "text": "explicit",
+            "start_ms": 50680,
+            "end_ms": 51140
+          },
+          {
+            "id": "w0134",
+            "text": "markers.",
+            "start_ms": 51140,
+            "end_ms": 51420
+          }
+        ]
+      },
+      {
+        "id": "c15",
+        "start_ms": 52660,
+        "end_ms": 54640,
+        "text": "Pop-ups anchor to the words that trigger them.",
+        "words": [
+          {
+            "id": "w0135",
+            "text": "Pop-ups",
+            "start_ms": 52660,
+            "end_ms": 53000
+          },
+          {
+            "id": "w0136",
+            "text": "anchor",
+            "start_ms": 53000,
+            "end_ms": 53280
+          },
+          {
+            "id": "w0137",
+            "text": "to",
+            "start_ms": 53280,
+            "end_ms": 53520
+          },
+          {
+            "id": "w0138",
+            "text": "the",
+            "start_ms": 53520,
+            "end_ms": 53640
+          },
+          {
+            "id": "w0139",
+            "text": "words",
+            "start_ms": 53640,
+            "end_ms": 53880
+          },
+          {
+            "id": "w0140",
+            "text": "that",
+            "start_ms": 53880,
+            "end_ms": 54120
+          },
+          {
+            "id": "w0141",
+            "text": "trigger",
+            "start_ms": 54120,
+            "end_ms": 54360
+          },
+          {
+            "id": "w0142",
+            "text": "them.",
+            "start_ms": 54360,
+            "end_ms": 54640
+          }
+        ]
+      },
+      {
+        "id": "c16",
+        "start_ms": 55360,
+        "end_ms": 58180,
+        "text": "Before anything is saved, geometry checks the boxes,",
+        "words": [
+          {
+            "id": "w0143",
+            "text": "Before",
+            "start_ms": 55360,
+            "end_ms": 55620
+          },
+          {
+            "id": "w0144",
+            "text": "anything",
+            "start_ms": 55620,
+            "end_ms": 55980
+          },
+          {
+            "id": "w0145",
+            "text": "is",
+            "start_ms": 55980,
+            "end_ms": 56280
+          },
+          {
+            "id": "w0146",
+            "text": "saved,",
+            "start_ms": 56280,
+            "end_ms": 56600
+          },
+          {
+            "id": "w0147",
+            "text": "geometry",
+            "start_ms": 56940,
+            "end_ms": 57340
+          },
+          {
+            "id": "w0148",
+            "text": "checks",
+            "start_ms": 57340,
+            "end_ms": 57780
+          },
+          {
+            "id": "w0149",
+            "text": "the",
+            "start_ms": 57780,
+            "end_ms": 57960
+          },
+          {
+            "id": "w0150",
+            "text": "boxes,",
+            "start_ms": 57960,
+            "end_ms": 58180
+          }
+        ]
+      },
+      {
+        "id": "c17",
+        "start_ms": 58800,
+        "end_ms": 62280,
+        "text": "so a caption and a callout cannot quietly land on the same pixels.",
+        "words": [
+          {
+            "id": "w0151",
+            "text": "so",
+            "start_ms": 58800,
+            "end_ms": 58900
+          },
+          {
+            "id": "w0152",
+            "text": "a",
+            "start_ms": 58900,
+            "end_ms": 59000
+          },
+          {
+            "id": "w0153",
+            "text": "caption",
+            "start_ms": 59000,
+            "end_ms": 59320
+          },
+          {
+            "id": "w0154",
+            "text": "and",
+            "start_ms": 59320,
+            "end_ms": 59740
+          },
+          {
+            "id": "w0155",
+            "text": "a",
+            "start_ms": 59740,
+            "end_ms": 59800
+          },
+          {
+            "id": "w0156",
+            "text": "callout",
+            "start_ms": 59800,
+            "end_ms": 60300
+          },
+          {
+            "id": "w0157",
+            "text": "cannot",
+            "start_ms": 60300,
+            "end_ms": 60500
+          },
+          {
+            "id": "w0158",
+            "text": "quietly",
+            "start_ms": 60500,
+            "end_ms": 61020
+          },
+          {
+            "id": "w0159",
+            "text": "land",
+            "start_ms": 61020,
+            "end_ms": 61560
+          },
+          {
+            "id": "w0160",
+            "text": "on",
+            "start_ms": 61560,
+            "end_ms": 61720
+          },
+          {
+            "id": "w0161",
+            "text": "the",
+            "start_ms": 61720,
+            "end_ms": 61800
+          },
+          {
+            "id": "w0162",
+            "text": "same",
+            "start_ms": 61800,
+            "end_ms": 62000
+          },
+          {
+            "id": "w0163",
+            "text": "pixels.",
+            "start_ms": 62000,
+            "end_ms": 62280
+          }
+        ]
+      },
+      {
+        "id": "c18",
+        "start_ms": 63320,
+        "end_ms": 66200,
+        "text": "At any millisecond, the agent can ask what is active",
+        "words": [
+          {
+            "id": "w0164",
+            "text": "At",
+            "start_ms": 63320,
+            "end_ms": 63660
+          },
+          {
+            "id": "w0165",
+            "text": "any",
+            "start_ms": 63660,
+            "end_ms": 63760
+          },
+          {
+            "id": "w0166",
+            "text": "millisecond,",
+            "start_ms": 63760,
+            "end_ms": 64540
+          },
+          {
+            "id": "w0167",
+            "text": "the",
+            "start_ms": 64680,
+            "end_ms": 64760
+          },
+          {
+            "id": "w0168",
+            "text": "agent",
+            "start_ms": 64760,
+            "end_ms": 65040
+          },
+          {
+            "id": "w0169",
+            "text": "can",
+            "start_ms": 65040,
+            "end_ms": 65300
+          },
+          {
+            "id": "w0170",
+            "text": "ask",
+            "start_ms": 65300,
+            "end_ms": 65560
+          },
+          {
+            "id": "w0171",
+            "text": "what",
+            "start_ms": 65560,
+            "end_ms": 65740
+          },
+          {
+            "id": "w0172",
+            "text": "is",
+            "start_ms": 65740,
+            "end_ms": 65840
+          },
+          {
+            "id": "w0173",
+            "text": "active",
+            "start_ms": 65840,
+            "end_ms": 66200
+          }
+        ]
+      },
+      {
+        "id": "c19",
+        "start_ms": 66200,
+        "end_ms": 68500,
+        "text": "and get the exact code line behind it.",
+        "words": [
+          {
+            "id": "w0174",
+            "text": "and",
+            "start_ms": 66200,
+            "end_ms": 66580
+          },
+          {
+            "id": "w0175",
+            "text": "get",
+            "start_ms": 66580,
+            "end_ms": 66740
+          },
+          {
+            "id": "w0176",
+            "text": "the",
+            "start_ms": 66740,
+            "end_ms": 66900
+          },
+          {
+            "id": "w0177",
+            "text": "exact",
+            "start_ms": 66900,
+            "end_ms": 67080
+          },
+          {
+            "id": "w0178",
+            "text": "code",
+            "start_ms": 67080,
+            "end_ms": 67560
+          },
+          {
+            "id": "w0179",
+            "text": "line",
+            "start_ms": 67560,
+            "end_ms": 67900
+          },
+          {
+            "id": "w0180",
+            "text": "behind",
+            "start_ms": 67900,
+            "end_ms": 68240
+          },
+          {
+            "id": "w0181",
+            "text": "it.",
+            "start_ms": 68240,
+            "end_ms": 68500
+          }
+        ]
+      },
+      {
+        "id": "c20",
+        "start_ms": 69500,
+        "end_ms": 71500,
+        "text": "When a person sees something the agent cannot,",
+        "words": [
+          {
+            "id": "w0182",
+            "text": "When",
+            "start_ms": 69500,
+            "end_ms": 69760
+          },
+          {
+            "id": "w0183",
+            "text": "a",
+            "start_ms": 69760,
+            "end_ms": 69840
+          },
+          {
+            "id": "w0184",
+            "text": "person",
+            "start_ms": 69840,
+            "end_ms": 70120
+          },
+          {
+            "id": "w0185",
+            "text": "sees",
+            "start_ms": 70120,
+            "end_ms": 70380
+          },
+          {
+            "id": "w0186",
+            "text": "something",
+            "start_ms": 70380,
+            "end_ms": 70660
+          },
+          {
+            "id": "w0187",
+            "text": "the",
+            "start_ms": 70660,
+            "end_ms": 70880
+          },
+          {
+            "id": "w0188",
+            "text": "agent",
+            "start_ms": 70880,
+            "end_ms": 71160
+          },
+          {
+            "id": "w0189",
+            "text": "cannot,",
+            "start_ms": 71160,
+            "end_ms": 71500
+          }
+        ]
+      },
+      {
+        "id": "c21",
+        "start_ms": 72080,
+        "end_ms": 75160,
+        "text": "they stop the frame, circle the problem, and leave a note.",
+        "words": [
+          {
+            "id": "w0190",
+            "text": "they",
+            "start_ms": 72080,
+            "end_ms": 72180
+          },
+          {
+            "id": "w0191",
+            "text": "stop",
+            "start_ms": 72180,
+            "end_ms": 72360
+          },
+          {
+            "id": "w0192",
+            "text": "the",
+            "start_ms": 72360,
+            "end_ms": 72580
+          },
+          {
+            "id": "w0193",
+            "text": "frame,",
+            "start_ms": 72580,
+            "end_ms": 72920
+          },
+          {
+            "id": "w0194",
+            "text": "circle",
+            "start_ms": 73340,
+            "end_ms": 73560
+          },
+          {
+            "id": "w0195",
+            "text": "the",
+            "start_ms": 73560,
+            "end_ms": 73820
+          },
+          {
+            "id": "w0196",
+            "text": "problem,",
+            "start_ms": 73820,
+            "end_ms": 74120
+          },
+          {
+            "id": "w0197",
+            "text": "and",
+            "start_ms": 74660,
+            "end_ms": 74700
+          },
+          {
+            "id": "w0198",
+            "text": "leave",
+            "start_ms": 74700,
+            "end_ms": 74860
+          },
+          {
+            "id": "w0199",
+            "text": "a",
+            "start_ms": 74860,
+            "end_ms": 74980
+          },
+          {
+            "id": "w0200",
+            "text": "note.",
+            "start_ms": 74980,
+            "end_ms": 75160
+          }
+        ]
+      },
+      {
+        "id": "c22",
+        "start_ms": 76200,
+        "end_ms": 78900,
+        "text": "The inspector turns that gesture into composition coordinates",
+        "words": [
+          {
+            "id": "w0201",
+            "text": "The",
+            "start_ms": 76200,
+            "end_ms": 76280
+          },
+          {
+            "id": "w0202",
+            "text": "inspector",
+            "start_ms": 76280,
+            "end_ms": 76540
+          },
+          {
+            "id": "w0203",
+            "text": "turns",
+            "start_ms": 76540,
+            "end_ms": 77120
+          },
+          {
+            "id": "w0204",
+            "text": "that",
+            "start_ms": 77120,
+            "end_ms": 77260
+          },
+          {
+            "id": "w0205",
+            "text": "gesture",
+            "start_ms": 77260,
+            "end_ms": 77520
+          },
+          {
+            "id": "w0206",
+            "text": "into",
+            "start_ms": 77520,
+            "end_ms": 77860
+          },
+          {
+            "id": "w0207",
+            "text": "composition",
+            "start_ms": 77860,
+            "end_ms": 78320
+          },
+          {
+            "id": "w0208",
+            "text": "coordinates",
+            "start_ms": 78320,
+            "end_ms": 78900
+          }
+        ]
+      },
+      {
+        "id": "c23",
+        "start_ms": 78900,
+        "end_ms": 81300,
+        "text": "and a time rounded to one tenth of a second.",
+        "words": [
+          {
+            "id": "w0209",
+            "text": "and",
+            "start_ms": 78900,
+            "end_ms": 79400
+          },
+          {
+            "id": "w0210",
+            "text": "a",
+            "start_ms": 79400,
+            "end_ms": 79480
+          },
+          {
+            "id": "w0211",
+            "text": "time",
+            "start_ms": 79480,
+            "end_ms": 79720
+          },
+          {
+            "id": "w0212",
+            "text": "rounded",
+            "start_ms": 79720,
+            "end_ms": 80040
+          },
+          {
+            "id": "w0213",
+            "text": "to",
+            "start_ms": 80040,
+            "end_ms": 80260
+          },
+          {
+            "id": "w0214",
+            "text": "one",
+            "start_ms": 80260,
+            "end_ms": 80460
+          },
+          {
+            "id": "w0215",
+            "text": "tenth",
+            "start_ms": 80460,
+            "end_ms": 80760
+          },
+          {
+            "id": "w0216",
+            "text": "of",
+            "start_ms": 80760,
+            "end_ms": 80960
+          },
+          {
+            "id": "w0217",
+            "text": "a",
+            "start_ms": 80960,
+            "end_ms": 81020
+          },
+          {
+            "id": "w0218",
+            "text": "second.",
+            "start_ms": 81020,
+            "end_ms": 81300
+          }
+        ]
+      },
+      {
+        "id": "c24",
+        "start_ms": 81300,
+        "end_ms": 84580,
+        "text": "The agent reads the note, edits the state,",
+        "words": [
+          {
+            "id": "w0219",
+            "text": "The",
+            "start_ms": 81300,
+            "end_ms": 82240
+          },
+          {
+            "id": "w0220",
+            "text": "agent",
+            "start_ms": 82240,
+            "end_ms": 82780
+          },
+          {
+            "id": "w0221",
+            "text": "reads",
+            "start_ms": 82780,
+            "end_ms": 83040
+          },
+          {
+            "id": "w0222",
+            "text": "the",
+            "start_ms": 83040,
+            "end_ms": 83240
+          },
+          {
+            "id": "w0223",
+            "text": "note,",
+            "start_ms": 83240,
+            "end_ms": 83460
+          },
+          {
+            "id": "w0224",
+            "text": "edits",
+            "start_ms": 83960,
+            "end_ms": 84080
+          },
+          {
+            "id": "w0225",
+            "text": "the",
+            "start_ms": 84080,
+            "end_ms": 84300
+          },
+          {
+            "id": "w0226",
+            "text": "state,",
+            "start_ms": 84300,
+            "end_ms": 84580
+          }
+        ]
+      },
+      {
+        "id": "c25",
+        "start_ms": 85000,
+        "end_ms": 86360,
+        "text": "and the managed layer is rebuilt.",
+        "words": [
+          {
+            "id": "w0227",
+            "text": "and",
+            "start_ms": 85000,
+            "end_ms": 85080
+          },
+          {
+            "id": "w0228",
+            "text": "the",
+            "start_ms": 85080,
+            "end_ms": 85180
+          },
+          {
+            "id": "w0229",
+            "text": "managed",
+            "start_ms": 85180,
+            "end_ms": 85440
+          },
+          {
+            "id": "w0230",
+            "text": "layer",
+            "start_ms": 85440,
+            "end_ms": 85760
+          },
+          {
+            "id": "w0231",
+            "text": "is",
+            "start_ms": 85760,
+            "end_ms": 86080
+          },
+          {
+            "id": "w0232",
+            "text": "rebuilt.",
+            "start_ms": 86080,
+            "end_ms": 86360
+          }
+        ]
+      },
+      {
+        "id": "c26",
+        "start_ms": 87380,
+        "end_ms": 91080,
+        "text": "Every applied change is guarded by hashes, and one click undoes it.",
+        "words": [
+          {
+            "id": "w0233",
+            "text": "Every",
+            "start_ms": 87380,
+            "end_ms": 87620
+          },
+          {
+            "id": "w0234",
+            "text": "applied",
+            "start_ms": 87620,
+            "end_ms": 87900
+          },
+          {
+            "id": "w0235",
+            "text": "change",
+            "start_ms": 87900,
+            "end_ms": 88280
+          },
+          {
+            "id": "w0236",
+            "text": "is",
+            "start_ms": 88280,
+            "end_ms": 88600
+          },
+          {
+            "id": "w0237",
+            "text": "guarded",
+            "start_ms": 88600,
+            "end_ms": 88820
+          },
+          {
+            "id": "w0238",
+            "text": "by",
+            "start_ms": 88820,
+            "end_ms": 89140
+          },
+          {
+            "id": "w0239",
+            "text": "hashes,",
+            "start_ms": 89140,
+            "end_ms": 89400
+          },
+          {
+            "id": "w0240",
+            "text": "and",
+            "start_ms": 89860,
+            "end_ms": 90020
+          },
+          {
+            "id": "w0241",
+            "text": "one",
+            "start_ms": 90020,
+            "end_ms": 90260
+          },
+          {
+            "id": "w0242",
+            "text": "click",
+            "start_ms": 90260,
+            "end_ms": 90500
+          },
+          {
+            "id": "w0243",
+            "text": "undoes",
+            "start_ms": 90500,
+            "end_ms": 90880
+          },
+          {
+            "id": "w0244",
+            "text": "it.",
+            "start_ms": 90880,
+            "end_ms": 91080
+          }
+        ]
+      },
+      {
+        "id": "c27",
+        "start_ms": 91860,
+        "end_ms": 94600,
+        "text": "Nothing is lost, and nothing is overwritten in the dark.",
+        "words": [
+          {
+            "id": "w0245",
+            "text": "Nothing",
+            "start_ms": 91860,
+            "end_ms": 92100
+          },
+          {
+            "id": "w0246",
+            "text": "is",
+            "start_ms": 92100,
+            "end_ms": 92360
+          },
+          {
+            "id": "w0247",
+            "text": "lost,",
+            "start_ms": 92360,
+            "end_ms": 92640
+          },
+          {
+            "id": "w0248",
+            "text": "and",
+            "start_ms": 93060,
+            "end_ms": 93160
+          },
+          {
+            "id": "w0249",
+            "text": "nothing",
+            "start_ms": 93160,
+            "end_ms": 93440
+          },
+          {
+            "id": "w0250",
+            "text": "is",
+            "start_ms": 93440,
+            "end_ms": 93620
+          },
+          {
+            "id": "w0251",
+            "text": "overwritten",
+            "start_ms": 93620,
+            "end_ms": 94140
+          },
+          {
+            "id": "w0252",
+            "text": "in",
+            "start_ms": 94140,
+            "end_ms": 94280
+          },
+          {
+            "id": "w0253",
+            "text": "the",
+            "start_ms": 94280,
+            "end_ms": 94400
+          },
+          {
+            "id": "w0254",
+            "text": "dark.",
+            "start_ms": 94400,
+            "end_ms": 94600
+          }
+        ]
+      },
+      {
+        "id": "c28",
+        "start_ms": 95660,
+        "end_ms": 96980,
+        "text": "Only when the checks are clean,",
+        "words": [
+          {
+            "id": "w0255",
+            "text": "Only",
+            "start_ms": 95660,
+            "end_ms": 96020
+          },
+          {
+            "id": "w0256",
+            "text": "when",
+            "start_ms": 96020,
+            "end_ms": 96220
+          },
+          {
+            "id": "w0257",
+            "text": "the",
+            "start_ms": 96220,
+            "end_ms": 96320
+          },
+          {
+            "id": "w0258",
+            "text": "checks",
+            "start_ms": 96320,
+            "end_ms": 96480
+          },
+          {
+            "id": "w0259",
+            "text": "are",
+            "start_ms": 96480,
+            "end_ms": 96720
+          },
+          {
+            "id": "w0260",
+            "text": "clean,",
+            "start_ms": 96720,
+            "end_ms": 96980
+          }
+        ]
+      },
+      {
+        "id": "c29",
+        "start_ms": 97480,
+        "end_ms": 100420,
+        "text": "and a human has approved the cut, does the render command unlock.",
+        "words": [
+          {
+            "id": "w0261",
+            "text": "and",
+            "start_ms": 97480,
+            "end_ms": 97580
+          },
+          {
+            "id": "w0262",
+            "text": "a",
+            "start_ms": 97580,
+            "end_ms": 97660
+          },
+          {
+            "id": "w0263",
+            "text": "human",
+            "start_ms": 97660,
+            "end_ms": 97940
+          },
+          {
+            "id": "w0264",
+            "text": "has",
+            "start_ms": 97940,
+            "end_ms": 98140
+          },
+          {
+            "id": "w0265",
+            "text": "approved",
+            "start_ms": 98140,
+            "end_ms": 98440
+          },
+          {
+            "id": "w0266",
+            "text": "the",
+            "start_ms": 98440,
+            "end_ms": 98680
+          },
+          {
+            "id": "w0267",
+            "text": "cut,",
+            "start_ms": 98680,
+            "end_ms": 98920
+          },
+          {
+            "id": "w0268",
+            "text": "does",
+            "start_ms": 99300,
+            "end_ms": 99460
+          },
+          {
+            "id": "w0269",
+            "text": "the",
+            "start_ms": 99460,
+            "end_ms": 99600
+          },
+          {
+            "id": "w0270",
+            "text": "render",
+            "start_ms": 99600,
+            "end_ms": 99740
+          },
+          {
+            "id": "w0271",
+            "text": "command",
+            "start_ms": 99740,
+            "end_ms": 100080
+          },
+          {
+            "id": "w0272",
+            "text": "unlock.",
+            "start_ms": 100080,
+            "end_ms": 100420
+          }
+        ]
+      },
+      {
+        "id": "c30",
+        "start_ms": 101680,
+        "end_ms": 104220,
+        "text": "The video is the last artifact, not the workspace.",
+        "words": [
+          {
+            "id": "w0273",
+            "text": "The",
+            "start_ms": 101680,
+            "end_ms": 101780
+          },
+          {
+            "id": "w0274",
+            "text": "video",
+            "start_ms": 101780,
+            "end_ms": 102080
+          },
+          {
+            "id": "w0275",
+            "text": "is",
+            "start_ms": 102080,
+            "end_ms": 102380
+          },
+          {
+            "id": "w0276",
+            "text": "the",
+            "start_ms": 102380,
+            "end_ms": 102520
+          },
+          {
+            "id": "w0277",
+            "text": "last",
+            "start_ms": 102520,
+            "end_ms": 102720
+          },
+          {
+            "id": "w0278",
+            "text": "artifact,",
+            "start_ms": 102720,
+            "end_ms": 103100
+          },
+          {
+            "id": "w0279",
+            "text": "not",
+            "start_ms": 103660,
+            "end_ms": 103860
+          },
+          {
+            "id": "w0280",
+            "text": "the",
+            "start_ms": 103860,
+            "end_ms": 104040
+          },
+          {
+            "id": "w0281",
+            "text": "workspace.",
+            "start_ms": 104040,
+            "end_ms": 104220
+          }
+        ]
+      },
+      {
+        "id": "c31",
+        "start_ms": 105420,
+        "end_ms": 107080,
+        "text": "Fewer loops, faster fixes,",
+        "words": [
+          {
+            "id": "w0282",
+            "text": "Fewer",
+            "start_ms": 105420,
+            "end_ms": 105900
+          },
+          {
+            "id": "w0283",
+            "text": "loops,",
+            "start_ms": 105900,
+            "end_ms": 106060
+          },
+          {
+            "id": "w0284",
+            "text": "faster",
+            "start_ms": 106400,
+            "end_ms": 106620
+          },
+          {
+            "id": "w0285",
+            "text": "fixes,",
+            "start_ms": 106620,
+            "end_ms": 107080
+          }
+        ]
+      },
+      {
+        "id": "c32",
+        "start_ms": 107620,
+        "end_ms": 111240,
+        "text": "and an edit that stays legible to the agent and to the person holding the pen.",
+        "words": [
+          {
+            "id": "w0286",
+            "text": "and",
+            "start_ms": 107620,
+            "end_ms": 107660
+          },
+          {
+            "id": "w0287",
+            "text": "an",
+            "start_ms": 107660,
+            "end_ms": 107740
+          },
+          {
+            "id": "w0288",
+            "text": "edit",
+            "start_ms": 107740,
+            "end_ms": 107960
+          },
+          {
+            "id": "w0289",
+            "text": "that",
+            "start_ms": 107960,
+            "end_ms": 108180
+          },
+          {
+            "id": "w0290",
+            "text": "stays",
+            "start_ms": 108180,
+            "end_ms": 108440
+          },
+          {
+            "id": "w0291",
+            "text": "legible",
+            "start_ms": 108440,
+            "end_ms": 108980
+          },
+          {
+            "id": "w0292",
+            "text": "to",
+            "start_ms": 108980,
+            "end_ms": 109180
+          },
+          {
+            "id": "w0293",
+            "text": "the",
+            "start_ms": 109180,
+            "end_ms": 109260
+          },
+          {
+            "id": "w0294",
+            "text": "agent",
+            "start_ms": 109260,
+            "end_ms": 109580
+          },
+          {
+            "id": "w0295",
+            "text": "and",
+            "start_ms": 109580,
+            "end_ms": 110000
+          },
+          {
+            "id": "w0296",
+            "text": "to",
+            "start_ms": 110000,
+            "end_ms": 110120
+          },
+          {
+            "id": "w0297",
+            "text": "the",
+            "start_ms": 110120,
+            "end_ms": 110200
+          },
+          {
+            "id": "w0298",
+            "text": "person",
+            "start_ms": 110200,
+            "end_ms": 110500
+          },
+          {
+            "id": "w0299",
+            "text": "holding",
+            "start_ms": 110500,
+            "end_ms": 110800
+          },
+          {
+            "id": "w0300",
+            "text": "the",
+            "start_ms": 110800,
+            "end_ms": 111020
+          },
+          {
+            "id": "w0301",
+            "text": "pen.",
+            "start_ms": 111020,
+            "end_ms": 111240
+          }
+        ]
+      },
+      {
+        "id": "c33",
+        "start_ms": 112180,
+        "end_ms": 115480,
+        "text": "The edit becomes a conversation with evidence, not a slot machine.",
+        "words": [
+          {
+            "id": "w0302",
+            "text": "The",
+            "start_ms": 112180,
+            "end_ms": 112360
+          },
+          {
+            "id": "w0303",
+            "text": "edit",
+            "start_ms": 112360,
+            "end_ms": 112520
+          },
+          {
+            "id": "w0304",
+            "text": "becomes",
+            "start_ms": 112520,
+            "end_ms": 112860
+          },
+          {
+            "id": "w0305",
+            "text": "a",
+            "start_ms": 112860,
+            "end_ms": 113040
+          },
+          {
+            "id": "w0306",
+            "text": "conversation",
+            "start_ms": 113040,
+            "end_ms": 113480
+          },
+          {
+            "id": "w0307",
+            "text": "with",
+            "start_ms": 113480,
+            "end_ms": 113880
+          },
+          {
+            "id": "w0308",
+            "text": "evidence,",
+            "start_ms": 113880,
+            "end_ms": 114120
+          },
+          {
+            "id": "w0309",
+            "text": "not",
+            "start_ms": 114640,
+            "end_ms": 114840
+          },
+          {
+            "id": "w0310",
+            "text": "a",
+            "start_ms": 114840,
+            "end_ms": 114960
+          },
+          {
+            "id": "w0311",
+            "text": "slot",
+            "start_ms": 114960,
+            "end_ms": 115120
+          },
+          {
+            "id": "w0312",
+            "text": "machine.",
+            "start_ms": 115120,
+            "end_ms": 115480
+          }
+        ]
+      },
+      {
+        "id": "c34",
+        "start_ms": 116400,
+        "end_ms": 118920,
+        "text": "Inspect, correct, prove, then render.",
+        "words": [
+          {
+            "id": "w0313",
+            "text": "Inspect,",
+            "start_ms": 116400,
+            "end_ms": 116740
+          },
+          {
+            "id": "w0314",
+            "text": "correct,",
+            "start_ms": 117240,
+            "end_ms": 117360
+          },
+          {
+            "id": "w0315",
+            "text": "prove,",
+            "start_ms": 117920,
+            "end_ms": 118080
+          },
+          {
+            "id": "w0316",
+            "text": "then",
+            "start_ms": 118760,
+            "end_ms": 118780
+          },
+          {
+            "id": "w0317",
+            "text": "render.",
+            "start_ms": 118780,
+            "end_ms": 118920
+          }
+        ]
+      }
+    ]
+  },
+  "overlays": [
+    {
+      "id": "ov-1",
+      "text": "NO RENDER NEEDED",
+      "style": "callout",
+      "slot": "top-right",
+      "box": {
+        "x": 1450,
+        "y": 54,
+        "w": 406,
+        "h": 69
+      },
+      "start_ms": 15480,
+      "end_ms": 17780,
+      "drive": {
+        "mode": "word",
+        "phrase": "without rendering",
+        "occurrence": 1,
+        "offset_ms": 0,
+        "word_start_ms": 15480,
+        "word_end_ms": 16080,
+        "matched_text": "without rendering",
+        "first_word_id": "w0043",
+        "last_word_id": "w0044"
+      }
+    },
+    {
+      "id": "ov-2",
+      "text": "WORD GRID",
+      "style": "callout",
+      "slot": "top-right",
+      "box": {
+        "x": 1599,
+        "y": 54,
+        "w": 257,
+        "h": 69
+      },
+      "start_ms": 42500,
+      "end_ms": 44500,
+      "drive": {
+        "mode": "word",
+        "phrase": "word grid",
+        "occurrence": 1,
+        "offset_ms": 0,
+        "word_start_ms": 42500,
+        "word_end_ms": 42940,
+        "matched_text": "word grid",
+        "first_word_id": "w0111",
+        "last_word_id": "w0112"
+      }
+    },
+    {
+      "id": "ov-3",
+      "text": "ANCHORED TO WORDS",
+      "style": "popup",
+      "slot": "top-right",
+      "box": {
+        "x": 1345,
+        "y": 54,
+        "w": 511,
+        "h": 78
+      },
+      "start_ms": 52660,
+      "end_ms": 55060,
+      "drive": {
+        "mode": "word",
+        "phrase": "Pop-ups anchor",
+        "occurrence": 1,
+        "offset_ms": 0,
+        "word_start_ms": 52660,
+        "word_end_ms": 53280,
+        "matched_text": "Pop-ups anchor",
+        "first_word_id": "w0135",
+        "last_word_id": "w0136"
+      }
+    },
+    {
+      "id": "ov-4",
+      "text": "ROUNDED TO 0.1 S",
+      "style": "callout",
+      "slot": "top-right",
+      "box": {
+        "x": 1479,
+        "y": 54,
+        "w": 377,
+        "h": 69
+      },
+      "start_ms": 80260,
+      "end_ms": 83060,
+      "drive": {
+        "mode": "word",
+        "phrase": "one tenth",
+        "occurrence": 1,
+        "offset_ms": 0,
+        "word_start_ms": 80260,
+        "word_end_ms": 80760,
+        "matched_text": "one tenth",
+        "first_word_id": "w0214",
+        "last_word_id": "w0215"
+      }
+    },
+    {
+      "id": "ov-5",
+      "text": "HUMAN APPROVED",
+      "style": "callout",
+      "slot": "top-right",
+      "box": {
+        "x": 1460,
+        "y": 54,
+        "w": 396,
+        "h": 69
+      },
+      "start_ms": 97660,
+      "end_ms": 100460,
+      "drive": {
+        "mode": "word",
+        "phrase": "human has approved",
+        "occurrence": 1,
+        "offset_ms": 0,
+        "word_start_ms": 97660,
+        "word_end_ms": 98440,
+        "matched_text": "human has approved",
+        "first_word_id": "w0263",
+        "last_word_id": "w0265"
+      }
+    }
+  ],
+  "overlay_styles": {
+    "popup": {
+      "font_size": 38,
+      "line_height": 1.2,
+      "font_weight": 800,
+      "color": "#141413",
+      "background": "#faf9f5",
+      "border": "3px solid #d97757",
+      "radius": 18,
+      "padding_x": 26,
+      "padding_y": 16,
+      "max_width_ratio": 0.34,
+      "letter_spacing": "0em"
+    },
+    "callout": {
+      "font_size": 34,
+      "line_height": 1.22,
+      "font_weight": 800,
+      "color": "#faf9f5",
+      "background": "#d97757",
+      "border": "2px solid rgba(20,20,19,0.18)",
+      "radius": 16,
+      "padding_x": 24,
+      "padding_y": 14,
+      "max_width_ratio": 0.34,
+      "letter_spacing": "0em"
+    }
+  },
+  "sync": {
+    "anchors": [
+      {
+        "id": "anc-ov-1",
+        "kind": "overlay_start",
+        "target_overlay": "ov-1",
+        "phrase": "without rendering",
+        "occurrence": 1,
+        "word_start_ms": 15480,
+        "word_end_ms": 16080,
+        "offset_ms": 0,
+        "expected_ms": 15480
+      },
+      {
+        "id": "anc-ov-2",
+        "kind": "overlay_start",
+        "target_overlay": "ov-2",
+        "phrase": "word grid",
+        "occurrence": 1,
+        "word_start_ms": 42500,
+        "word_end_ms": 42940,
+        "offset_ms": 0,
+        "expected_ms": 42500
+      },
+      {
+        "id": "anc-ov-3",
+        "kind": "overlay_start",
+        "target_overlay": "ov-3",
+        "phrase": "Pop-ups anchor",
+        "occurrence": 1,
+        "word_start_ms": 52660,
+        "word_end_ms": 53280,
+        "offset_ms": 0,
+        "expected_ms": 52660
+      },
+      {
+        "id": "anc-ov-4",
+        "kind": "overlay_start",
+        "target_overlay": "ov-4",
+        "phrase": "one tenth",
+        "occurrence": 1,
+        "word_start_ms": 80260,
+        "word_end_ms": 80760,
+        "offset_ms": 0,
+        "expected_ms": 80260
+      },
+      {
+        "id": "anc-ov-5",
+        "kind": "overlay_start",
+        "target_overlay": "ov-5",
+        "phrase": "human has approved",
+        "occurrence": 1,
+        "word_start_ms": 97660,
+        "word_end_ms": 98440,
+        "offset_ms": 0,
+        "expected_ms": 97660
+      }
+    ]
+  },
+  "managed": {
+    "files": {
+      "index.html": "c687b5a0d1d94ac640f69e8dff4c67a203b4aa3456fd4504b25db456bafe7b86"
+    }
+  }
+}

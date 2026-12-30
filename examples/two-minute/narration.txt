@@ -1,0 +1,9 @@
+Every video edit starts the same way. Render, wait, watch, wince, and repeat. The timeline hides behind a progress bar, and most of that time is spent guessing. What if you could inspect the cut, fix the caption, and prove the sync without rendering a single frame?
+
+A video is already a set of instructions. A composition, a duration, a handful of motion tweens, and one audio track. Cutline treats those instructions as the source of truth. It keeps a sidecar state, indexes every scene and tween, and asks the engine for stills, never a movie. No silent drift, and no guessing which line moved the frame.
+
+Speech becomes a word grid with real timestamps. Captions are grouped into short, readable cues, then a managed layer writes them into the composition between explicit markers. Pop-ups anchor to the words that trigger them. Before anything is saved, geometry checks the boxes, so a caption and a callout cannot quietly land on the same pixels. At any millisecond, the agent can ask what is active and get the exact code line behind it.
+
+When a person sees something the agent cannot, they stop the frame, circle the problem, and leave a note. The inspector turns that gesture into composition coordinates and a time rounded to one tenth of a second. The agent reads the note, edits the state, and the managed layer is rebuilt. Every applied change is guarded by hashes, and one click undoes it. Nothing is lost, and nothing is overwritten in the dark.
+
+Only when the checks are clean, and a human has approved the cut, does the render command unlock. The video is the last artifact, not the workspace. Fewer loops, faster fixes, and an edit that stays legible to the agent and to the person holding the pen. The edit becomes a conversation with evidence, not a slot machine. Inspect, correct, prove, then render.

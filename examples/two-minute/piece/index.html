@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>The Editor That Never Waits for a Render — film</title>
+<script src="./vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Instrument Serif"; src: url("./assets/fonts/instrument-serif.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Instrument Serif"; src: url("./assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inter"; src: url("./assets/fonts/inter.woff2") format("woff2"); font-weight: 100 900; }
+:root {
+  --paper:#f0eee6; --paper2:#faf9f5; --ink:#141413; --ink2:#3d3a34; --muted:#5e5a52;
+  --clay:#d97757; --clay-ink:#b5542f; --blue:#2340d8; --red:#b3261e; --yellow:#ffd84d;
+  --serif:"Instrument Serif",serif; --sans:"Inter",sans-serif; --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+* { box-sizing:border-box; }
+html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--paper); }
+#stage { position:relative; width:1920px; height:1080px; overflow:hidden; background:var(--paper); font-family:var(--sans); color:var(--ink); }
+#film-progress { position:absolute; left:0; top:0; width:1920px; height:8px; background:rgba(20,20,19,0.08); z-index:40; }
+#film-progress-fill { width:100%; height:100%; background:var(--clay); transform-origin:left center; transform:scaleX(0); }
+.scene { position:absolute; inset:0; opacity:0; visibility:hidden; }
+.scene-head { position:absolute; left:68px; top:52px; }
+.eyebrow { font-size:15px; font-weight:700; letter-spacing:0.28em; text-transform:uppercase; color:var(--muted); }
+.scene-title { margin:10px 0 0; font-family:var(--serif); font-weight:400; font-size:58px; line-height:1.02; letter-spacing:-0.02em; color:var(--ink); }
+.card { position:absolute; background:var(--paper2); border-radius:26px; box-shadow:0 24px 60px rgba(20,20,19,0.07); }
+.card-cap { font-size:14px; font-weight:700; letter-spacing:0.24em; text-transform:uppercase; color:var(--muted); }
+.card-cap span { color:var(--clay-ink); }
+.pill { display:inline-block; font-size:12px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); padding:6px 14px; border:1.5px solid rgba(20,20,19,0.35); border-radius:999px; }
+.mono { font-family:var(--mono); }
+
+/* ---------- Scene 1 ---------- */
+#s1-hero { position:absolute; left:64px; top:56px; width:1180px; height:430px; padding:44px 54px 0; background:var(--clay); border-radius:28px; }
+#s1-kicker { font-size:16px; font-weight:700; letter-spacing:0.24em; text-transform:uppercase; color:var(--ink); }
+#s1-title { margin:28px 0 0; width:1080px; font-family:var(--serif); font-weight:400; font-size:94px; line-height:1.0; letter-spacing:-0.024em; color:var(--ink); }
+#s1-title .hl { display:inline-block; background:var(--paper); font-style:italic; padding:0 16px 2px; margin:0 2px; border-radius:16px; line-height:0.98; }
+#s1-sub { margin-top:22px; font-size:24px; font-weight:600; color:var(--ink2); }
+#s1-loop { position:absolute; left:1284px; top:56px; width:572px; height:430px; padding:34px 36px; background:var(--paper2); border-radius:28px; box-shadow:0 24px 60px rgba(20,20,19,0.07); }
+#s1-loopcap { font-size:13px; font-weight:700; letter-spacing:0.24em; color:var(--muted); }
+#s1-steps { margin-top:24px; display:flex; flex-direction:column; gap:9px; }
+.s1-step { height:43px; display:flex; align-items:center; gap:14px; padding:0 14px; border-radius:11px; background:var(--paper); font-size:22px; font-weight:700; color:var(--ink2); border:1.5px solid rgba(20,20,19,0.10); }
+.s1-step span { font-family:var(--mono); font-size:12px; color:var(--clay-ink); letter-spacing:0.08em; }
+#s1-progress { margin-top:22px; height:10px; background:rgba(20,20,19,0.10); border-radius:99px; overflow:hidden; }
+#s1-fill { width:100%; height:100%; background:var(--clay); border-radius:99px; transform-origin:left center; transform:scaleX(0); }
+#s1-progresslabel { margin-top:10px; font-family:var(--mono); font-size:15px; color:var(--muted); }
+#s1-progresslabel b { color:var(--clay-ink); }
+#s1-question { position:absolute; left:68px; top:542px; width:1760px; font-size:43px; font-weight:600; line-height:1.22; letter-spacing:-0.016em; color:var(--ink); }
+#s1-question em { font-family:var(--serif); font-style:italic; font-weight:400; font-size:50px; }
+#s1-question .strong { color:var(--blue); }
+#s1-chips { position:absolute; left:68px; top:684px; display:flex; gap:18px; }
+.s1-chip { padding:11px 22px; border-radius:999px; background:var(--paper2); border:2px solid var(--ink); font-size:22px; font-weight:700; color:var(--ink); }
+.s1-chip.hot { background:var(--blue); border-color:var(--blue); color:#fff; }
+#s1-tail { position:absolute; left:70px; top:766px; font-family:var(--mono); font-size:17px; color:var(--muted); letter-spacing:0.01em; }
+
+/* ---------- Scene 2 ---------- */
+#s2-source { left:64px; top:166px; width:806px; height:648px; padding:30px 34px; }
+#s2-source .card-cap { display:flex; justify-content:space-between; align-items:center; }
+#s2-truth { opacity:0; background:var(--blue); color:#fff; border:none; font-size:12px; letter-spacing:0.16em; padding:7px 13px; }
+.s2-row { display:flex; align-items:center; justify-content:space-between; height:60px; margin-top:10px; padding:0 18px; border-radius:13px; background:var(--paper); border:1.5px solid rgba(20,20,19,0.08); font-size:23px; font-weight:600; color:var(--ink2); }
+#s2-source .card-cap + .s2-row { margin-top:22px; }
+.s2-row .k { color:var(--muted); font-size:17px; font-weight:700; letter-spacing:0.10em; text-transform:uppercase; }
+.s2-row .v { font-family:var(--mono); font-size:20px; color:var(--ink); }
+#s2-code { position:absolute; left:34px; right:34px; bottom:34px; height:166px; padding:20px 22px; border-radius:16px; background:#141413; color:#f0eee6; font-family:var(--mono); font-size:18px; line-height:1.55; border:2px solid transparent; overflow:hidden; }
+#s2-code .dim { color:#9b968c; }
+#s2-code .blue { color:#8ea2ff; }
+#s2-code .clay { color:#f09a7d; }
+#s2-scan { position:absolute; left:0; top:0; width:100%; height:26px; background:linear-gradient(180deg, rgba(217,119,87,0), rgba(217,119,87,0.26), rgba(217,119,87,0)); opacity:0; }
+#s2-state { left:910px; top:166px; width:946px; height:648px; padding:30px 34px; }
+#s2-state .card-cap { margin-bottom:20px; }
+.s2-grid { display:flex; flex-wrap:wrap; gap:18px; }
+.s2-tile { width:429px; height:112px; padding:16px 20px; border-radius:16px; background:var(--paper); border:1.5px solid rgba(20,20,19,0.10); }
+.s2-tile .path { font-family:var(--mono); font-size:19px; font-weight:700; color:var(--ink); }
+.s2-tile .desc { margin-top:8px; font-size:17px; font-weight:500; color:var(--muted); }
+.s2-tile.hot { border-color:var(--clay); background:rgba(217,119,87,0.10); }
+#s2-stamp { position:absolute; left:34px; right:34px; bottom:34px; height:238px; border-radius:18px; background:var(--paper); border:2px solid var(--blue); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+#s2-stamp .big { font-family:var(--serif); font-size:88px; line-height:0.95; letter-spacing:-0.02em; color:var(--blue); }
+#s2-stamp .small { margin-top:12px; font-family:var(--mono); font-size:17px; color:var(--muted); }
+
+/* ---------- Scene 3 ---------- */
+#s3-left { left:64px; top:160px; width:896px; height:660px; }
+#s3-left .card-cap { position:absolute; left:30px; top:28px; }
+#s3-left .pill { position:absolute; right:30px; top:24px; }
+#s3-words { position:absolute; left:30px; right:30px; top:72px; display:flex; flex-wrap:wrap; gap:9px; }
+.s3-word { display:flex; align-items:baseline; gap:8px; padding:8px 13px; border-radius:12px; background:var(--paper); border:1.5px solid rgba(20,20,19,0.12); }
+.s3-word b { font-size:20px; font-weight:700; color:var(--ink); }
+.s3-word span { font-family:var(--mono); font-size:12px; color:var(--clay-ink); }
+.s3-sublabel { position:absolute; left:30px; top:214px; font-size:12px; font-weight:700; letter-spacing:0.2em; color:var(--muted); text-transform:uppercase; }
+#s3-cue { position:absolute; left:30px; right:30px; top:242px; height:108px; border-radius:16px; background:#0c0c0e; border:2px solid rgba(255,216,77,0.28); display:flex; align-items:center; justify-content:center; text-align:center; padding:0 30px; font-size:31px; font-weight:800; line-height:1.2; color:var(--yellow); }
+#s3-marklabel { position:absolute; left:30px; top:372px; font-size:12px; font-weight:700; letter-spacing:0.2em; color:var(--muted); text-transform:uppercase; }
+#s3-markers { position:absolute; left:30px; right:30px; top:398px; height:140px; padding:16px 20px; border-radius:16px; background:#141413; color:#f0eee6; font-family:var(--mono); font-size:16px; line-height:1.55; overflow:hidden; }
+#s3-markers .tag { color:var(--yellow); }
+#s3-markers .dim { color:#9b968c; }
+#s3-markscan { position:absolute; left:0; top:0; width:100%; height:24px; background:linear-gradient(180deg, rgba(35,64,216,0), rgba(35,64,216,0.55), rgba(35,64,216,0)); opacity:0; }
+#s3-foot { position:absolute; left:30px; right:30px; top:562px; height:68px; display:flex; gap:10px; }
+.s3-fact { flex:1; border-radius:13px; background:var(--paper); border:1.5px solid rgba(20,20,19,0.10); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:14px; color:var(--ink2); }
+#s3-right { left:984px; top:160px; width:872px; height:660px; }
+#s3-right .card-cap { position:absolute; left:32px; top:28px; }
+#s3-right .pill { position:absolute; right:32px; top:24px; }
+#s3-canvas { position:absolute; left:126px; top:80px; width:620px; height:348px; border-radius:18px; background:var(--paper); border:1.5px solid rgba(20,20,19,0.14); overflow:hidden; }
+#s3-safe { position:absolute; left:14px; right:14px; top:12px; bottom:12px; border:1.5px dashed rgba(35,64,216,0.35); border-radius:10px; }
+#s3-safe span { position:absolute; right:8px; bottom:5px; font-family:var(--mono); font-size:10px; letter-spacing:0.08em; color:rgba(35,64,216,0.65); text-transform:uppercase; }
+#s3-ovbox { position:absolute; right:28px; top:28px; width:226px; height:58px; border-radius:13px; background:var(--clay); color:var(--paper2); display:flex; align-items:center; justify-content:center; font-size:19px; font-weight:800; letter-spacing:0.01em; opacity:0; }
+.s3-minicap { position:absolute; left:86px; bottom:22px; width:444px; height:64px; border-radius:13px; background:#0c0c0e; border:2px solid rgba(255,216,77,0.28); color:var(--yellow); display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; }
+#s3-collide { position:absolute; right:28px; top:102px; width:226px; height:58px; border-radius:13px; border:3px dashed var(--red); background:rgba(217,119,87,0.26); color:var(--red); display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:800; opacity:0; }
+#s3-blockbadge { position:absolute; left:18px; top:16px; padding:7px 12px; border-radius:9px; background:var(--red); color:#fff; font-size:13px; font-weight:800; letter-spacing:0.12em; opacity:0; }
+#s3-metrics { position:absolute; left:32px; right:32px; top:444px; height:70px; display:flex; gap:12px; }
+.s3-metric { flex:1; border-radius:13px; background:var(--paper); border:1.5px solid rgba(20,20,19,0.10); padding:10px 14px; }
+.s3-metric .k { font-size:10px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); }
+.s3-metric .v { margin-top:4px; font-family:var(--mono); font-size:16px; font-weight:700; color:var(--ink); }
+#s3-query { position:absolute; left:32px; right:32px; top:534px; height:98px; padding:15px 18px; border-radius:15px; background:#141413; color:#f0eee6; font-family:var(--mono); font-size:15.5px; line-height:1.55; overflow:hidden; }
+#s3-query .cmd { color:var(--yellow); }
+#s3-query .blue { color:#8ea2ff; }
+#s3-query .dim { color:#9b968c; }
+#s3-queryline2 { opacity:0; }
+
+/* ---------- Scene 4 ---------- */
+#s4-browser { position:absolute; left:64px; top:158px; width:1792px; height:660px; border-radius:24px; background:var(--paper2); box-shadow:0 24px 60px rgba(20,20,19,0.08); overflow:hidden; }
+#s4-bar { height:44px; background:#e5e2d9; border-bottom:1.5px solid rgba(20,20,19,0.12); display:flex; align-items:center; padding:0 20px; gap:8px; }
+.s4-dot { width:12px; height:12px; border-radius:50%; background:rgba(20,20,19,0.22); }
+#s4-url { margin-left:14px; flex:1; height:26px; border-radius:8px; background:var(--paper2); display:flex; align-items:center; padding:0 12px; font-family:var(--mono); font-size:13px; color:var(--muted); }
+#s4-stage { position:absolute; left:0; top:44px; width:1010px; height:616px; background:#171614; }
+#s4-freeze { position:absolute; left:46px; top:16px; padding:7px 13px; border-radius:9px; background:rgba(250,249,245,0.12); color:var(--paper2); font-family:var(--mono); font-size:14px; opacity:0; }
+#s4-canvas { position:absolute; left:46px; top:54px; width:918px; height:516px; border-radius:10px; background:var(--paper); overflow:hidden; }
+.s4-mini-hero { position:absolute; left:22px; top:20px; width:480px; height:146px; border-radius:15px; background:var(--clay); padding:18px 22px; }
+.s4-mini-hero .k { font-size:10px; font-weight:800; letter-spacing:0.2em; color:var(--ink); }
+.s4-mini-hero .t { margin-top:12px; font-family:var(--serif); font-size:42px; line-height:1.0; letter-spacing:-0.02em; color:var(--ink); }
+.s4-mini-hero .t i { background:var(--paper); border-radius:8px; padding:0 7px; }
+.s4-mini-num { position:absolute; left:560px; top:28px; width:314px; text-align:right; }
+.s4-mini-num .k { font-size:11px; font-weight:800; letter-spacing:0.18em; color:var(--ink); }
+.s4-mini-num .big { margin-top:4px; font-family:var(--serif); font-size:94px; line-height:0.95; color:var(--blue); }
+.s4-mini-panel { position:absolute; left:22px; top:186px; width:874px; height:208px; border-radius:14px; background:var(--paper2); padding:16px 20px; }
+.s4-mini-panel .cap { font-size:10px; font-weight:800; letter-spacing:0.2em; color:var(--muted); }
+.s4-mini-row { display:flex; align-items:center; gap:12px; height:42px; border-top:1.5px solid rgba(20,20,19,0.12); margin-top:8px; }
+.s4-mini-row .lab { width:170px; font-size:15px; font-weight:700; }
+.s4-mini-row .track { flex:1; height:16px; border-radius:5px; background:rgba(35,64,216,0.12); overflow:hidden; }
+.s4-mini-row .bar { height:100%; border-radius:5px; background:var(--blue); }
+.s4-mini-row.hot .bar { background:var(--clay); }
+.s4-mini-row .val { width:66px; text-align:right; font-family:var(--serif); font-size:24px; }
+.s4-bugcap { position:absolute; left:76px; top:420px; width:500px; height:52px; border-radius:10px; background:#0c0c0e; border:2px solid rgba(255,216,77,0.28); color:var(--yellow); display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; }
+.s4-bugstat { position:absolute; left:690px; top:401px; width:170px; text-align:right; }
+.s4-bugstat .n { font-family:var(--serif); font-size:64px; line-height:1; color:var(--blue); }
+.s4-bugstat .l { font-size:10px; font-weight:800; letter-spacing:0.18em; color:var(--muted); text-transform:uppercase; }
+#s4-ellipse { position:absolute; left:0; top:0; pointer-events:none; } #s4-ellipse ellipse { opacity:0; }
+#s4-annlabel { position:absolute; left:188px; top:372px; padding:7px 12px; border-radius:8px; background:var(--red); color:#fff; font-family:var(--mono); font-size:14px; font-weight:700; opacity:0; }
+#s4-playhead { position:absolute; left:212px; top:0; width:3px; height:516px; background:var(--red); opacity:0; }
+#s4-playhead:before { content:""; position:absolute; left:-7px; top:0; border-left:8px solid transparent; border-right:8px solid transparent; border-top:11px solid var(--red); }
+#s4-side { position:absolute; left:1010px; top:44px; width:782px; height:616px; background:var(--paper2); border-left:1.5px solid rgba(20,20,19,0.12); }
+#s4-tabs { position:absolute; left:28px; top:22px; display:flex; gap:8px; }
+.s4-tab { padding:7px 14px; border-radius:8px; font-size:12px; font-weight:800; letter-spacing:0.14em; color:var(--muted); }
+.s4-tab.on { background:var(--ink); color:var(--paper2); }
+#s4-note { position:absolute; left:28px; right:28px; top:64px; height:132px; padding:16px 20px; border-radius:15px; background:var(--paper); border-left:5px solid var(--clay); opacity:0; }
+#s4-note .q { font-size:22px; font-weight:700; line-height:1.28; color:var(--ink); }
+#s4-note .m { margin-top:9px; font-family:var(--mono); font-size:14px; color:var(--muted); }
+#s4-empty { position:absolute; left:28px; right:28px; top:64px; height:132px; padding:16px 20px; border-radius:15px; background:var(--paper); border:1.5px dashed rgba(20,20,19,0.28); }
+#s4-empty .cap { font-size:11px; font-weight:800; letter-spacing:0.2em; color:var(--clay-ink); }
+#s4-empty .t { margin-top:10px; font-size:22px; font-weight:700; line-height:1.28; color:var(--ink); }
+#s4-empty .m { margin-top:9px; font-family:var(--mono); font-size:14px; color:var(--muted); }
+#s4-geo { position:absolute; left:28px; right:28px; top:208px; height:116px; padding:14px 18px; border-radius:15px; background:#141413; color:#f0eee6; font-family:var(--mono); font-size:14.5px; line-height:1.52; opacity:0; }
+#s4-geo .c { color:#8ea2ff; }
+#s4-geo .y { color:var(--yellow); }
+#s4-agentcap { position:absolute; left:30px; top:342px; font-size:11px; font-weight:800; letter-spacing:0.2em; color:var(--muted); opacity:0; }
+.s4-step { position:absolute; left:28px; right:28px; height:34px; display:flex; align-items:center; gap:12px; font-family:var(--mono); font-size:16px; color:var(--ink2); opacity:0; }
+.s4-step b { width:52px; flex:none; font-size:11px; letter-spacing:0.12em; color:var(--clay-ink); }
+#s4-step1 { top:366px; } #s4-step2 { top:402px; } #s4-step3 { top:438px; }
+#s4-undo { position:absolute; left:28px; right:28px; top:490px; height:96px; padding:14px 18px; border-radius:15px; background:var(--paper); border:1.5px solid rgba(20,20,19,0.12); display:flex; align-items:center; justify-content:space-between; opacity:0; }
+#s4-undo .h { font-family:var(--mono); font-size:14px; color:var(--ink2); }
+#s4-undo .s { margin-top:5px; font-size:13px; color:var(--muted); }
+#s4-undo .btn { padding:10px 15px; border-radius:10px; background:var(--ink); color:var(--paper2); font-size:15px; font-weight:700; }
+#s4-safe { margin-top:4px; font-family:var(--mono); font-size:11px; color:var(--clay-ink); opacity:0; }
+
+/* ---------- Scene 5 ---------- */
+#s5-gates { left:64px; top:160px; width:760px; height:660px; padding:28px 32px; }
+#s5-gates .card-cap { display:flex; justify-content:space-between; align-items:center; }
+.s5-gate { position:absolute; left:32px; right:32px; height:124px; padding:20px 22px; border-radius:18px; background:var(--paper); border:1.5px solid rgba(20,20,19,0.10); display:flex; align-items:center; gap:18px; }
+#s5-gate1 { top:82px; } #s5-gate2 { top:222px; }
+#s5-gate3 { top:362px; height:166px; display:block; }
+.s5-num { width:42px; flex:none; font-family:var(--serif); font-size:34px; color:var(--clay-ink); }
+.s5-body { flex:1; }
+.s5-gt { font-size:25px; font-weight:800; color:var(--ink); }
+.s5-gd { margin-top:5px; font-size:16px; font-weight:500; color:var(--muted); }
+.s5-check { width:46px; height:46px; flex:none; border-radius:50%; background:rgba(20,20,19,0.08); display:flex; align-items:center; justify-content:center; }
+.s5-check span { font-size:24px; font-weight:800; color:#fff; opacity:0; }
+#s5-gate3 .s5-gt { margin-top:16px; }
+#s5-gate3 .s5-gd { margin-top:3px; }
+#s5-renderbtn { position:absolute; right:22px; top:22px; padding:12px 20px; border-radius:12px; background:rgba(20,20,19,0.10); color:var(--muted); font-size:17px; font-weight:800; letter-spacing:0.04em; }
+#s5-cmd { margin-top:12px; padding:10px 14px; border-radius:10px; background:#141413; color:#f0eee6; font-family:var(--mono); font-size:14.5px; opacity:0.55; }
+#s5-ready { position:absolute; left:32px; right:32px; top:550px; height:72px; padding:14px 18px; border-radius:15px; background:#141413; color:#f0eee6; font-family:var(--mono); font-size:15.5px; line-height:1.5; }
+#s5-ready .y { color:var(--yellow); }
+#s5-ready2 { opacity:0; color:#8ea2ff; }
+#s5-quote { left:856px; top:160px; width:1000px; height:660px; padding:40px 44px; }
+#s5-qmark { font-family:var(--serif); font-size:100px; line-height:0.7; color:var(--clay); }
+#s5-q { margin-top:16px; width:880px; font-family:var(--serif); font-size:60px; line-height:1.07; letter-spacing:-0.022em; color:var(--ink); }
+#s5-qattr { margin-top:16px; font-size:12px; font-weight:700; letter-spacing:0.22em; color:var(--muted); text-transform:uppercase; }
+#s5-div { position:absolute; left:44px; right:44px; top:314px; height:1.5px; background:rgba(20,20,19,0.14); }
+#s5-legible { position:absolute; left:46px; right:46px; top:332px; font-size:29px; font-weight:600; line-height:1.3; color:var(--ink2); }
+#s5-convo { position:absolute; left:46px; top:420px; font-family:var(--mono); font-size:16px; color:var(--clay-ink); }
+#s5-chain { position:absolute; left:46px; right:46px; top:470px; display:flex; gap:12px; }
+.s5-step { flex:1; height:82px; border-radius:15px; border:2px solid rgba(20,20,19,0.16); background:var(--paper); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+.s5-step .i { font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:0.12em; }
+.s5-step .w { font-size:20px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink2); }
+#s5-foot { position:absolute; left:46px; top:576px; font-family:var(--mono); font-size:14px; color:var(--muted); }
+#s5-handoff { position:absolute; left:44px; right:44px; top:40px; bottom:40px; }
+#s5-handoff .cap { font-size:13px; font-weight:800; letter-spacing:0.24em; color:var(--muted); }
+#s5-handoff .row { display:flex; justify-content:space-between; align-items:center; height:66px; border-bottom:1.5px solid rgba(20,20,19,0.10); font-family:var(--mono); font-size:19px; color:var(--muted); }
+#s5-handoff .row b { font-weight:700; color:var(--ink); }
+#s5-handoff .cmd { margin-top:28px; padding:16px 20px; border-radius:12px; background:#141413; color:var(--yellow); font-family:var(--mono); font-size:17px; }
+</style>
+<!-- cutline:begin styles -->
+<style id="cutline-styles">
+#cutline-layer{position:absolute;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;font-family:"Inter","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#cutline-layer .cl-item{position:absolute;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;pointer-events:none;white-space:nowrap;margin:0}
+#cutline-layer .cl-item.cl-on{opacity:1;visibility:visible}
+#cutline-layer .cl-lines{display:block;width:100%}
+#cutline-layer .cl-caption{box-shadow:0 12px 34px rgba(0,0,0,0.28)}
+#cutline-layer .cl-overlay{box-shadow:0 16px 40px rgba(20,20,19,0.24)}
+</style>
+<!-- cutline:end styles -->
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="119.52" data-width="1920" data-height="1080" data-fps="30">
+  <div id="stage">
+    <div id="film-progress"><div id="film-progress-fill"></div></div>
+
+    <!-- Scene 1 · Hook -->
+    <section class="scene" id="s1" data-scene="s1" data-start="0" data-label="Hook">
+      <div id="s1-hero">
+        <div id="s1-kicker">CUTLINE / AGENT-FIRST VIDEO EDITOR</div>
+        <h1 id="s1-title">Every edit starts<br>with a <span class="hl">render</span>.</h1>
+        <div id="s1-sub">Then you wait. Then you do it all over again.</div>
+      </div>
+      <div id="s1-loop">
+        <div id="s1-loopcap">THE OLD LOOP</div>
+        <div id="s1-steps">
+          <div class="s1-step" data-step="0"><span>01</span> render the whole video</div>
+          <div class="s1-step" data-step="1"><span>02</span> wait for the progress bar</div>
+          <div class="s1-step" data-step="2"><span>03</span> watch and spot one defect</div>
+          <div class="s1-step" data-step="3"><span>04</span> wince, fix, render again</div>
+        </div>
+        <div id="s1-progress"><div id="s1-fill"></div></div>
+        <div id="s1-progresslabel">render · <b><span id="s1-pct">0</span>%</b> · no frame yet</div>
+      </div>
+      <div id="s1-question">What if you could <em>inspect</em>, fix, and prove the cut <span class="strong">without rendering a single frame?</span></div>
+      <div id="s1-chips">
+        <div class="s1-chip" data-chip="0">inspect the cut</div>
+        <div class="s1-chip" data-chip="1">fix the caption</div>
+        <div class="s1-chip hot" data-chip="2">prove the sync</div>
+      </div>
+      <div id="s1-tail">one composition · one sidecar · zero renders</div>
+    </section>
+
+    <!-- Scene 2 · The model -->
+    <section class="scene" id="s2" data-scene="s2" data-start="17.974" data-label="Model">
+      <div class="scene-head">
+        <div class="eyebrow">02 / The model</div>
+        <h2 class="scene-title">A video is already instructions.</h2>
+      </div>
+      <div class="card" id="s2-source">
+        <div class="card-cap">Source of truth <span>/ index.html</span> <span class="pill" id="s2-truth">holds the truth</span></div>
+        <div class="s2-row" data-s2row="0"><span class="k">composition</span><span class="v">main</span></div>
+        <div class="s2-row" data-s2row="1"><span class="k">duration</span><span class="v">119.52 s</span></div>
+        <div class="s2-row" data-s2row="2"><span class="k">canvas</span><span class="v">1920 × 1080 · 30 fps</span></div>
+        <div class="s2-row" data-s2row="3"><span class="k">audio</span><span class="v">assets/vo.mp3</span></div>
+        <div id="s2-code">
+          <div class="dim">// index.html:561 · tween behind scene 3</div>
+          <div>tl.<span class="blue">fromTo</span>(<span class="clay">"#s3-right"</span>, { y: 18, opacity: 0 },</div>
+          <div>&nbsp;&nbsp;{ y: 0, opacity: 1, duration: 0.6, ease: E }, <span class="blue">S3 + 0.2</span>);</div>
+          <div class="dim">→ 41.524 + 0.2 = 41.724 s · frame 1252</div>
+          <div id="s2-scan"></div>
+        </div>
+      </div>
+      <div class="card" id="s2-state">
+        <div class="card-cap">Sidecar state <span>/ .cutline</span></div>
+        <div class="s2-grid">
+          <div class="s2-tile" data-s2tile="0"><div class="path">state.json</div><div class="desc">captions, overlays, safe area, revision</div></div>
+          <div class="s2-tile" data-s2tile="1"><div class="path">transcript.json</div><div class="desc">every spoken word with start and end ms</div></div>
+          <div class="s2-tile" data-s2tile="2"><div class="path">index.json</div><div class="desc">scenes, tweens, selectors, code line numbers</div></div>
+          <div class="s2-tile hot" data-s2tile="3"><div class="path">stills/</div><div class="desc">a PNG captured on request — never a movie</div></div>
+        </div>
+        <div id="s2-stamp">
+          <div class="big">STILLS ONLY</div>
+          <div class="small">no mp4 · no frames folder · no silent drift</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 3 · Words and boxes -->
+    <section class="scene" id="s3" data-scene="s3" data-start="41.524" data-label="Words and boxes">
+      <div class="scene-head">
+        <div class="eyebrow">03 / Words &amp; boxes</div>
+        <h2 class="scene-title">Timed words become managed pixels.</h2>
+      </div>
+      <div class="card" id="s3-left">
+        <div class="card-cap">Transcript / word grid</div>
+        <div class="pill">local · word timestamps</div>
+        <div id="s3-words">
+          <div class="s3-word" data-word="0"><b>Speech</b><span>41.48</span></div>
+          <div class="s3-word" data-word="1"><b>becomes</b><span>42.00</span></div>
+          <div class="s3-word" data-word="2"><b>a</b><span>42.28</span></div>
+          <div class="s3-word" data-word="3"><b>word</b><span>42.50</span></div>
+          <div class="s3-word" data-word="4"><b>grid</b><span>42.72</span></div>
+          <div class="s3-word" data-word="5"><b>with</b><span>42.94</span></div>
+          <div class="s3-word" data-word="6"><b>real</b><span>43.16</span></div>
+          <div class="s3-word" data-word="7"><b>timestamps.</b><span>43.32</span></div>
+        </div>
+        <div class="s3-sublabel">Caption cue / lower third</div>
+        <div id="s3-cue">Speech becomes a word grid with real timestamps.</div>
+        <div id="s3-marklabel">Managed layer / marker boundary</div>
+        <div id="s3-markers">
+          <div><span class="tag">&lt;!-- cutline:begin layer --&gt;</span></div>
+          <div class="dim">&lt;div id="cutline-layer"&gt; … captions + pop-ups … &lt;/div&gt;</div>
+          <div><span class="tag">&lt;!-- cutline:end layer --&gt;</span></div>
+          <div class="dim">outside the markers: your scene code, untouched</div>
+          <div id="s3-markscan"></div>
+        </div>
+        <div id="s3-foot">
+          <div class="s3-fact">idempotent apply</div>
+          <div class="s3-fact">hash-guarded undo</div>
+          <div class="s3-fact">cues in ms</div>
+        </div>
+      </div>
+      <div class="card" id="s3-right">
+        <div class="card-cap">Geometry / collision gate</div>
+        <div class="pill">composition px</div>
+        <div id="s3-canvas">
+          <div id="s3-safe"><span>title-safe</span></div>
+          <div id="s3-ovbox">WORD GRID · ov-2</div>
+          <div class="s3-minicap">geometry checks the boxes</div>
+          <div id="s3-collide">callout draft</div>
+          <div id="s3-blockbadge">COLLISION BLOCKED · 0 PX SAVED</div>
+        </div>
+        <div id="s3-metrics">
+          <div class="s3-metric"><div class="k">overlay ov-2</div><div class="v">top-right · 257×69</div></div>
+          <div class="s3-metric"><div class="k">caption c17</div><div class="v">lower-third · 1536×142</div></div>
+          <div class="s3-metric"><div class="k">overlap</div><div class="v">checked before write</div></div>
+        </div>
+        <div id="s3-query">
+          <div class="cmd">$ cutline at 64.0s --point 900,970</div>
+          <div id="s3-queryline2"><span class="blue">caption c18</span> · <span class="blue">hit: c18</span> · <span class="dim">index.html:572</span></div>
+          <div id="s3-queryline3" class="dim">→ tl.fromTo("#s3-queryline2", { opacity: 0 }, …)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 4 · Human loop -->
+    <section class="scene" id="s4" data-scene="s4" data-start="69.466" data-label="Human loop">
+      <div class="scene-head">
+        <div class="eyebrow">04 / The human loop</div>
+        <h2 class="scene-title">Circle it. Leave a note. Keep the frame.</h2>
+      </div>
+      <div id="s4-browser">
+        <div id="s4-bar">
+          <div class="s4-dot"></div><div class="s4-dot"></div><div class="s4-dot"></div>
+          <div id="s4-url">127.0.0.1:8790 / cutline inspector</div>
+        </div>
+        <div id="s4-stage">
+          <div id="s4-freeze">⏸ FRAME 2526 · 84.2 s · 0.1 s grid</div>
+          <div id="s4-canvas">
+            <div class="s4-mini-hero">
+              <div class="k">CONTEXT ENGINEERING 101</div>
+              <div class="t">The <i>window</i> is the whole document.</div>
+            </div>
+            <div class="s4-mini-num">
+              <div class="k">FEWER INPUT TOKENS</div>
+              <div class="big">−42%</div>
+            </div>
+            <div class="s4-mini-panel">
+              <div class="cap">WHERE THE WINDOW GOES</div>
+              <div class="s4-mini-row"><div class="lab">File reads</div><div class="track"><div class="bar" style="width:86%"></div></div><div class="val">34k</div></div>
+              <div class="s4-mini-row"><div class="lab">Tool results</div><div class="track"><div class="bar" style="width:60%"></div></div><div class="val">24k</div></div>
+              <div class="s4-mini-row hot"><div class="lab">Your messages</div><div class="track"><div class="bar" style="width:9%"></div></div><div class="val">1.2k</div></div>
+            </div>
+            <div class="s4-bugcap">Your messages are only one percent.</div>
+            <div class="s4-bugstat"><div class="n">1.2k</div><div class="l">yours</div></div>
+            <svg id="s4-ellipse" width="918" height="516" viewBox="0 0 918 516">
+              <ellipse cx="505" cy="444" rx="326" ry="58" fill="rgba(179,38,30,0.06)" stroke="#b3261e" stroke-width="5" stroke-dasharray="1500" stroke-dashoffset="1500"></ellipse>
+            </svg>
+            <div id="s4-playhead"></div>
+            <div id="s4-annlabel">n-001 · 84.2 s</div>
+          </div>
+        </div>
+        <div id="s4-side">
+          <div id="s4-tabs"><div class="s4-tab on">NOTES</div><div class="s4-tab">LAYERS</div><div class="s4-tab">ISSUES</div></div>
+          <div id="s4-empty">
+            <div class="cap">FRAME INSPECTOR</div>
+            <div class="t">Drag on the frame to circle a defect.</div>
+            <div class="m">one gesture → composition px + a 0.1 s timestamp</div>
+          </div>
+          <div id="s4-note">
+            <div class="q">“Caption overlaps the blue stat — move it up and keep the badge clear.”</div>
+            <div class="m">n-001 · open · ellipse · 1 note</div>
+          </div>
+          <div id="s4-geo">
+            <div><span class="y">time</span> 84.2 s → 84200 ms → frame 2526 @ 30 fps</div>
+            <div><span class="c">shape</span> ellipse cx 1056 · cy 929 · rx 682 · ry 121</div>
+            <div><span class="c">canvas</span> 1920 × 1080 px · rounded to 0.1 s</div>
+            <div><span class="y">context</span> scene 4 · caption c24 · overlay none</div>
+          </div>
+          <div id="s4-agentcap">AGENT / APPLIED REVISION</div>
+          <div class="s4-step" id="s4-step1"><b>READ</b> note n-001 → find caption c24</div>
+          <div class="s4-step" id="s4-step2"><b>EDIT</b> caption state → raise box 64 px</div>
+          <div class="s4-step" id="s4-step3"><b>APPLY</b> rebuild managed layer → r0014</div>
+          <div id="s4-undo">
+            <div>
+              <div class="h">sha256 fea1cd8a…39a2 · r0013 → r0014</div>
+              <div class="s">backup kept · annotations.json separate</div>
+              <div id="s4-safe">verified · 0 bytes lost</div>
+            </div>
+            <div class="btn">↶ Undo r0014</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 5 · Gate and close -->
+    <section class="scene" id="s5" data-scene="s5" data-start="95.106" data-label="Gate">
+      <div class="scene-head">
+        <div class="eyebrow">05 / The gate</div>
+        <h2 class="scene-title">Render is a decision, not a loop.</h2>
+      </div>
+      <div class="card" id="s5-gates">
+        <div class="card-cap">Handoff gates <span class="pill">read-only check</span></div>
+        <div class="s5-gate" id="s5-gate1">
+          <div class="s5-num">01</div>
+          <div class="s5-body">
+            <div class="s5-gt">Checks clean</div>
+            <div class="s5-gd">0 errors · 0 warnings · 0 collisions</div>
+          </div>
+          <div class="s5-check" id="s5-check1"><span>✓</span></div>
+        </div>
+        <div class="s5-gate" id="s5-gate2">
+          <div class="s5-num">02</div>
+          <div class="s5-body">
+            <div class="s5-gt">Human review</div>
+            <div class="s5-gd">one browser pass · notes resolved</div>
+          </div>
+          <div class="s5-check" id="s5-check2"><span>✓</span></div>
+        </div>
+        <div class="s5-gate" id="s5-gate3">
+          <div>
+            <div class="s5-num" style="display:inline-block;vertical-align:middle">03</div>
+            <div class="s5-gt" style="display:inline-block;vertical-align:middle;margin-left:8px">Render unlocked</div>
+            <div class="s5-gd">handoff prints the exact command — Cutline never runs it</div>
+          </div>
+          <div id="s5-renderbtn">RENDER →</div>
+          <div id="s5-cmd">$ cd piece &amp;&amp; hyperframes render --output ../piece.mp4</div>
+        </div>
+        <div id="s5-ready">
+          <div>$ cutline handoff --json</div>
+          <div id="s5-ready2"><span class="y">→ ready: true</span> · video files in workspace: 0</div>
+        </div>
+      </div>
+      <div class="card" id="s5-quote">
+        <div id="s5-handoff">
+          <div class="cap">HANDOFF / READ-ONLY</div>
+          <div class="row"><span>engine</span><b>hyperframes</b></div>
+          <div class="row"><span>ready</span><b>true</b></div>
+          <div class="row"><span>gates</span><b>0 errors · 0 warnings · strict ok</b></div>
+          <div class="row"><span>existing_videos</span><b>[]</b></div>
+          <div class="row"><span>output</span><b>piece.mp4</b></div>
+          <div class="cmd">$ cutline handoff --json</div>
+        </div>
+        <div id="s5-qmark">“</div>
+        <div id="s5-q">The video is the last artifact, not the workspace.</div>
+        <div id="s5-qattr">Cutline · principle 01</div>
+        <div id="s5-div"></div>
+        <div id="s5-legible">Fewer loops. Faster fixes. Legible to agents and to people.</div>
+        <div id="s5-convo">evidence &gt; slot machine</div>
+        <div id="s5-chain">
+          <div class="s5-step" data-s5step="0"><div class="i">01</div><div class="w">Inspect</div></div>
+          <div class="s5-step" data-s5step="1"><div class="i">02</div><div class="w">Correct</div></div>
+          <div class="s5-step" data-s5step="2"><div class="i">03</div><div class="w">Prove</div></div>
+          <div class="s5-step" data-s5step="3"><div class="i">04</div><div class="w">Render</div></div>
+        </div>
+        <div id="s5-foot">no MP4 exists in this workspace · inspect, correct, prove, then render</div>
+      </div>
+    </section>
+  </div>
+  <audio id="vo" src="./assets/vo.mp3" data-start="0" data-duration="119.52" data-track-index="0"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const E = "expo.out";
+const TOTAL = 119.52;
+const S2 = 17.974;
+const S3 = 41.524;
+const S4 = 69.466;
+const S5 = 95.106;
+const P1_S2 = 2.696;
+const P1_S3 = 6.544;
+const P1_S4 = 11.712;
+const P2_S1 = 17.974;
+const P2_S2 = 21.222;
+const P2_S3 = 26.774;
+const P2_S4 = 30.286;
+const P2_S5 = 37.35;
+const P3_S1 = 41.524;
+const P3_S2 = 44.868;
+const P3_S3 = 52.484;
+const P3_S4 = 55.348;
+const P3_S5 = 63.324;
+const P4_S1 = 69.466;
+const P4_S2 = 75.978;
+const P4_S3 = 82.178;
+const P4_S4 = 87.226;
+const P4_S5 = 91.77;
+const P5_S1 = 95.656;
+const P5_S2 = 101.496;
+const P5_S3 = 105.44;
+const P5_S4 = 112.048;
+const P5_S5 = 116.28;
+
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#film-progress-fill", { scaleX: 0 }, { scaleX: 1, duration: TOTAL, ease: "none" }, 0);
+
+/* Scene switches */
+tl.set("#s1", { autoAlpha: 1 }, 0);
+tl.set("#s1", { autoAlpha: 0 }, S2);
+tl.set("#s2", { autoAlpha: 1 }, S2);
+tl.set("#s2", { autoAlpha: 0 }, S3);
+tl.set("#s3", { autoAlpha: 1 }, S3);
+tl.set("#s3", { autoAlpha: 0 }, S4);
+tl.set("#s4", { autoAlpha: 1 }, S4);
+tl.set("#s4", { autoAlpha: 0 }, S5);
+tl.set("#s5", { autoAlpha: 1 }, S5);
+
+/* ---------- Scene 1 ---------- */
+tl.fromTo("#s1-hero", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.75, ease: E }, 0.0);
+tl.fromTo("#s1-kicker", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, 0.0);
+tl.fromTo("#s1-title", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85, ease: E }, 0.06);
+tl.fromTo("#s1-sub", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: E }, 0.45);
+tl.fromTo("#s1-loop", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: E }, P1_S2);
+tl.fromTo("#s1-loopcap", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: E }, P1_S2 + 0.1);
+const stepEls = document.querySelectorAll("#s1-steps .s1-step");
+for (let i = 0; i < stepEls.length; i++) {
+  tl.fromTo(stepEls[i], { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.42, ease: E }, P1_S2 + 0.35 + i * 0.42);
+}
+tl.fromTo("#s1-fill", { scaleX: 0 }, { scaleX: 1, duration: 3.4, ease: "none" }, P1_S2 + 0.25);
+const pct = { v: 0 };
+const pctEl = document.getElementById("s1-pct");
+tl.to(pct, { v: 100, duration: 3.4, ease: "none", onUpdate: function () { pctEl.textContent = String(Math.round(pct.v)); } }, P1_S2 + 0.25);
+tl.fromTo("#s1-progresslabel", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: E }, P1_S2 + 0.6);
+tl.to("#s1-loop", { scale: 0.965, opacity: 0.5, duration: 0.55, ease: "power2.inOut" }, P1_S3);
+tl.fromTo("#s1-question", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: E }, P1_S3);
+tl.fromTo("#s1-chips .s1-chip", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: "back.out(1.8)", stagger: 0.34 }, P1_S4);
+tl.fromTo("#s1-tail", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: E }, P1_S4 + 1.3);
+
+/* ---------- Scene 2 ---------- */
+tl.fromTo("#s2 .scene-head", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: E }, S2 + 0.02);
+tl.fromTo("#s2-source", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.65, ease: E }, P2_S1 + 0.12);
+tl.fromTo("#s2-source .s2-row", { x: -14, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: E, stagger: 0.38 }, P2_S1 + 0.55);
+tl.fromTo("#s2-truth", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2)" }, P2_S3 + 0.15);
+tl.fromTo("#s2-state", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: E }, P2_S4 + 0.05);
+tl.fromTo("#s2-state .s2-tile", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: E, stagger: 0.55 }, P2_S4 + 0.35);
+tl.fromTo("#s2-stamp", { scale: 1.08, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.8)" }, P2_S4 + 3.1);
+tl.fromTo("#s2-code", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: E }, P2_S5 + 0.05);
+tl.fromTo("#s2-scan", { y: 0, opacity: 0 }, { y: 126, opacity: 1, duration: 1.3, ease: "power1.inOut" }, P2_S5 + 0.5);
+tl.to("#s2-code", { borderColor: "#d97757", duration: 0.35, ease: "power1.out" }, P2_S5 + 1.55);
+
+/* ---------- Scene 3 ---------- */
+tl.fromTo("#s3 .scene-head", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: E }, S3 + 0.02);
+tl.fromTo("#s3-left", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: E }, S3 + 0.1);
+tl.fromTo("#s3-right", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: E }, S3 + 0.2);
+tl.fromTo("#s3-words .s3-word", { y: 10, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.36, ease: "back.out(1.8)", stagger: 0.15 }, P3_S1 + 0.1);
+tl.fromTo("#s3-cue", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: E }, P3_S2 + 0.1);
+tl.fromTo("#s3-markers", { x: -14, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: E }, P3_S2 + 2.5);
+tl.fromTo("#s3-markscan", { y: 0, opacity: 0 }, { y: 116, opacity: 1, duration: 1.4, ease: "power1.inOut" }, P3_S2 + 4.6);
+tl.fromTo("#s3-foot .s3-fact", { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: E, stagger: 0.24 }, P3_S2 + 5.9);
+tl.fromTo("#s3-ovbox", { scale: 0.92, opacity: 0 }, { scale: 1.05, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, P3_S3);
+tl.to("#s3-ovbox", { scale: 1, duration: 0.25, ease: "power1.out" }, P3_S3 + 0.42);
+tl.fromTo("#s3-collide", { x: 0, y: 0, opacity: 0 }, { x: -62, y: 158, opacity: 1, duration: 4.3, ease: "power2.inOut" }, P3_S4 + 0.15);
+tl.fromTo("#s3-blockbadge", { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: "back.out(2)" }, P3_S4 + 4.35);
+tl.fromTo("#s3-query", { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, P3_S5 + 0.05);
+tl.fromTo("#s3-queryline2", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: E }, P3_S5 + 0.5);
+tl.fromTo("#s3-queryline3", { opacity: 0 }, { opacity: 0.8, duration: 0.35, ease: E }, P3_S5 + 0.9);
+
+/* ---------- Scene 4 ---------- */
+tl.fromTo("#s4 .scene-head", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: E }, S4 + 0.02);
+tl.fromTo("#s4-browser", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: E }, S4 + 0.12);
+tl.fromTo("#s4-freeze", { y: -8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: E }, P4_S1 + 1.1);
+tl.fromTo("#s4-playhead", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: E }, P4_S1 + 1.2);
+tl.fromTo("#s4-ellipse ellipse", { strokeDashoffset: 1500, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 1.0, ease: "power2.out" }, P4_S1 + 2.2);
+tl.fromTo("#s4-annlabel", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }, P4_S1 + 3.15);
+tl.to("#s4-empty", { x: 16, opacity: 0, duration: 0.3, ease: "power1.in" }, P4_S1 + 3.95);
+tl.fromTo("#s4-note", { x: 22, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: E }, P4_S1 + 4.2);
+tl.fromTo("#s4-geo", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, P4_S2 + 0.9);
+tl.fromTo("#s4-agentcap", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: E }, P4_S3 + 0.05);
+tl.fromTo("#s4-step1", { x: 14, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, ease: E }, P4_S3 + 0.15);
+tl.fromTo("#s4-step2", { x: 14, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, ease: E }, P4_S3 + 1.05);
+tl.fromTo("#s4-step3", { x: 14, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, ease: E }, P4_S3 + 2.0);
+tl.fromTo("#s4-undo", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, P4_S4 + 0.15);
+tl.fromTo("#s4-safe", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: E }, P4_S5 + 0.15);
+
+/* ---------- Scene 5 ---------- */
+tl.fromTo("#s5 .scene-head", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: E }, S5 + 0.02);
+tl.fromTo("#s5-gates", { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.65, ease: E }, S5 + 0.12);
+tl.fromTo("#s5-quote", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: E }, S5 + 0.22);
+tl.to("#s5-handoff", { opacity: 0, y: -10, duration: 0.35, ease: "power1.in" }, P5_S2 - 0.22);
+tl.fromTo("#s5-check1", { backgroundColor: "rgba(20,20,19,0.08)" }, { backgroundColor: "#2340d8", duration: 0.35, ease: "power1.out" }, P5_S1 + 0.85);
+tl.fromTo("#s5-check1 span", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, P5_S1 + 0.9);
+tl.fromTo("#s5-check2", { backgroundColor: "rgba(20,20,19,0.08)" }, { backgroundColor: "#2340d8", duration: 0.35, ease: "power1.out" }, P5_S1 + 3.6);
+tl.fromTo("#s5-check2 span", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, P5_S1 + 3.65);
+tl.fromTo("#s5-renderbtn", { backgroundColor: "rgba(20,20,19,0.10)", color: "#5e5a52" }, { backgroundColor: "#2340d8", color: "#ffffff", duration: 0.4, ease: "power1.out" }, P5_S1 + 4.85);
+tl.fromTo("#s5-cmd", { opacity: 0.55 }, { opacity: 1, duration: 0.4, ease: E }, P5_S1 + 4.9);
+tl.fromTo("#s5-ready2", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: E }, P5_S1 + 5.15);
+tl.fromTo("#s5-qmark", { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: E }, P5_S2 + 0.06);
+tl.fromTo("#s5-q", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: E }, P5_S2 + 0.1);
+tl.fromTo("#s5-qattr", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: E }, P5_S2 + 0.7);
+tl.fromTo("#s5-legible", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: E }, P5_S3 + 0.35);
+tl.fromTo("#s5-convo", { x: -12, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: E }, P5_S4 + 0.15);
+tl.fromTo("#s5-chain .s5-step", { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: E, stagger: 0.1 }, P5_S4 + 1.4);
+tl.fromTo("#s5-foot", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: E }, P5_S4 + 2.1);
+tl.to("#s5-chain .s5-step[data-s5step='0']", { backgroundColor: "#2340d8", borderColor: "#2340d8", color: "#ffffff", duration: 0.24, ease: "power1.out" }, P5_S5 + 0.0);
+tl.to("#s5-chain .s5-step[data-s5step='0'] .w", { color: "#ffffff", duration: 0.24, ease: "power1.out" }, P5_S5 + 0.0);
+tl.to("#s5-chain .s5-step[data-s5step='0'] .i", { color: "#ffffff", duration: 0.24, ease: "power1.out" }, P5_S5 + 0.0);
+tl.to("#s5-chain .s5-step[data-s5step='1']", { backgroundColor: "#2340d8", borderColor: "#2340d8", color: "#ffffff", duration: 0.24, ease: "power1.out" }, P5_S5 + 0.55);
+tl.to("#s5-chain .s5-step[data-s5step='1'] .w", { color: "#ffffff", duration: 0.24, ease: "power1.out" }, P5_S5 + 0.55);
+tl.to("#s5-chain .s5-step[data-s5step='1'] .i", { color: "#ffffff", duration: 0.24, ease: "power1.out" }, P5_S5 + 0.55);
+tl.to("#s5-chain .s5-step[data-s5step='2']", { backgroundColor: "#2340d8", borderColor: "#2340d8", color: "#ffffff", duration: 0.24, ease: "power1.out" }, P5_S5 + 1.1);
+tl.to("#s5-chain .s5-step[data-s5step='2'] .w", { color: "#ffffff", duration: 0.24, ease: "power1.out" }, P5_S5 + 1.1);
+tl.to("#s5-chain .s5-step[data-s5step='2'] .i", { color: "#ffffff", duration: 0.24, ease: "power1.out" }, P5_S5 + 1.1);
+tl.to("#s5-chain .s5-step[data-s5step='3']", { backgroundColor: "#d97757", borderColor: "#d97757", color: "#141413", duration: 0.24, ease: "power1.out" }, P5_S5 + 1.6);
+tl.to("#s5-chain .s5-step[data-s5step='3'] .w", { color: "#141413", duration: 0.24, ease: "power1.out" }, P5_S5 + 1.6);
+tl.to("#s5-chain .s5-step[data-s5step='3'] .i", { color: "#141413", duration: 0.24, ease: "power1.out" }, P5_S5 + 1.6);
+
+window.__timelines.main = tl;
+tl.seek(0, false);
+</script>
+<!-- cutline:begin layer -->
+<div id="cutline-layer" aria-hidden="true">
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c1" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">Every video edit starts the same way.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c2" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">Render, wait, watch, wince, and repeat.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c3" style="left:192px;top:876px;width:1536px;height:142px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">The timeline hides behind a progress bar,<br>and most of that time is spent guessing.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c4" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">What if you could inspect the cut, fix the caption,</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c5" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">and prove the sync without rendering a single frame?</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c6" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">A video is already a set of instructions.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c7" style="left:192px;top:876px;width:1536px;height:142px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">A composition, a duration, a handful<br>of motion tweens, and one audio track.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c8" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">Cutline treats those instructions as the source of truth.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c9" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">It keeps a sidecar state, indexes every scene and tween,</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c10" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">and asks the engine for stills, never a movie.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c11" style="left:192px;top:876px;width:1536px;height:142px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">No silent drift, and no guessing<br>which line moved the frame.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c12" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">Speech becomes a word grid with real timestamps.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c13" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">Captions are grouped into short, readable cues,</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c14" style="left:192px;top:876px;width:1536px;height:142px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">then a managed layer writes them into<br>the composition between explicit markers.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c15" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">Pop-ups anchor to the words that trigger them.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c16" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">Before anything is saved, geometry checks the boxes,</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c17" style="left:192px;top:876px;width:1536px;height:142px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">so a caption and a callout cannot<br>quietly land on the same pixels.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c18" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">At any millisecond, the agent can ask what is active</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c19" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">and get the exact code line behind it.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c20" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">When a person sees something the agent cannot,</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c21" style="left:192px;top:876px;width:1536px;height:142px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">they stop the frame, circle<br>the problem, and leave a note.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c22" style="left:192px;top:876px;width:1536px;height:142px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">The inspector turns that gesture<br>into composition coordinates</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c23" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">and a time rounded to one tenth of a second.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c24" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">The agent reads the note, edits the state,</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c25" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">and the managed layer is rebuilt.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c26" style="left:192px;top:876px;width:1536px;height:142px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">Every applied change is guarded by<br>hashes, and one click undoes it.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c27" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">Nothing is lost, and nothing is overwritten in the dark.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c28" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">Only when the checks are clean,</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c29" style="left:192px;top:876px;width:1536px;height:142px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">and a human has approved the cut,<br>does the render command unlock.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c30" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">The video is the last artifact, not the workspace.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c31" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">Fewer loops, faster fixes,</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c32" style="left:192px;top:876px;width:1536px;height:142px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">and an edit that stays legible to the<br>agent and to the person holding the pen.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c33" style="left:192px;top:876px;width:1536px;height:142px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">The edit becomes a conversation<br>with evidence, not a slot machine.</div></div>
+  <div class="cl-item cl-caption" data-cl-kind="caption" data-cl-id="c34" style="left:192px;top:933px;width:1536px;height:85px;background:rgba(12,12,14,0.86);color:#ffd84d;border:2px solid rgba(255,216,77,0.28);border-radius:16px;font-size:46px;font-weight:800;line-height:1.24;padding:14px 30px;letter-spacing:0.005em"><div class="cl-lines">Inspect, correct, prove, then render.</div></div>
+  <div class="cl-item cl-overlay cl-style-callout" data-cl-kind="overlay" data-cl-id="ov-1" style="left:1450px;top:54px;width:406px;height:69px;background:#d97757;color:#faf9f5;border:2px solid rgba(20,20,19,0.18);border-radius:16px;font-size:34px;font-weight:800;line-height:1.22;padding:14px 24px;letter-spacing:0em"><div class="cl-lines">NO RENDER NEEDED</div></div>
+  <div class="cl-item cl-overlay cl-style-callout" data-cl-kind="overlay" data-cl-id="ov-2" style="left:1599px;top:54px;width:257px;height:69px;background:#d97757;color:#faf9f5;border:2px solid rgba(20,20,19,0.18);border-radius:16px;font-size:34px;font-weight:800;line-height:1.22;padding:14px 24px;letter-spacing:0em"><div class="cl-lines">WORD GRID</div></div>
+  <div class="cl-item cl-overlay cl-style-popup" data-cl-kind="overlay" data-cl-id="ov-3" style="left:1345px;top:54px;width:511px;height:78px;background:#faf9f5;color:#141413;border:3px solid #d97757;border-radius:18px;font-size:38px;font-weight:800;line-height:1.2;padding:16px 26px;letter-spacing:0em"><div class="cl-lines">ANCHORED TO WORDS</div></div>
+  <div class="cl-item cl-overlay cl-style-callout" data-cl-kind="overlay" data-cl-id="ov-4" style="left:1479px;top:54px;width:377px;height:69px;background:#d97757;color:#faf9f5;border:2px solid rgba(20,20,19,0.18);border-radius:16px;font-size:34px;font-weight:800;line-height:1.22;padding:14px 24px;letter-spacing:0em"><div class="cl-lines">ROUNDED TO 0.1 S</div></div>
+  <div class="cl-item cl-overlay cl-style-callout" data-cl-kind="overlay" data-cl-id="ov-5" style="left:1460px;top:54px;width:396px;height:69px;background:#d97757;color:#faf9f5;border:2px solid rgba(20,20,19,0.18);border-radius:16px;font-size:34px;font-weight:800;line-height:1.22;padding:14px 24px;letter-spacing:0em"><div class="cl-lines">HUMAN APPROVED</div></div>
+</div>
+<script id="cutline-runtime">
+(function () {
+  var DATA = {"duration_ms":119520,"items":[{"id":"c1","start_ms":0,"end_ms":1960},{"id":"c2","start_ms":2820,"end_ms":5600},{"id":"c3","start_ms":6820,"end_ms":10840},{"id":"c4","start_ms":11880,"end_ms":14260},{"id":"c5","start_ms":14840,"end_ms":16920},{"id":"c6","start_ms":18180,"end_ms":20140},{"id":"c7","start_ms":21440,"end_ms":25940},{"id":"c8","start_ms":26720,"end_ms":29340},{"id":"c9","start_ms":30520,"end_ms":33940},{"id":"c10","start_ms":34280,"end_ms":36560},{"id":"c11","start_ms":37540,"end_ms":40480},{"id":"c12","start_ms":41480,"end_ms":44060},{"id":"c13","start_ms":44960,"end_ms":47420},{"id":"c14","start_ms":47940,"end_ms":51420},{"id":"c15","start_ms":52660,"end_ms":54640},{"id":"c16","start_ms":55360,"end_ms":58180},{"id":"c17","start_ms":58800,"end_ms":62280},{"id":"c18","start_ms":63320,"end_ms":66200},{"id":"c19","start_ms":66200,"end_ms":68500},{"id":"c20","start_ms":69500,"end_ms":71500},{"id":"c21","start_ms":72080,"end_ms":75160},{"id":"c22","start_ms":76200,"end_ms":78900},{"id":"c23","start_ms":78900,"end_ms":81300},{"id":"c24","start_ms":81300,"end_ms":84580},{"id":"c25","start_ms":85000,"end_ms":86360},{"id":"c26","start_ms":87380,"end_ms":91080},{"id":"c27","start_ms":91860,"end_ms":94600},{"id":"c28","start_ms":95660,"end_ms":96980},{"id":"c29","start_ms":97480,"end_ms":100420},{"id":"c30","start_ms":101680,"end_ms":104220},{"id":"c31","start_ms":105420,"end_ms":107080},{"id":"c32","start_ms":107620,"end_ms":111240},{"id":"c33","start_ms":112180,"end_ms":115480},{"id":"c34","start_ms":116400,"end_ms":118920},{"id":"ov-1","start_ms":15480,"end_ms":17780},{"id":"ov-2","start_ms":42500,"end_ms":44500},{"id":"ov-3","start_ms":52660,"end_ms":55060},{"id":"ov-4","start_ms":80260,"end_ms":83060},{"id":"ov-5","start_ms":97660,"end_ms":100460}]};
+  var layer = document.getElementById("cutline-layer");
+  if (!layer) return;
+  var nodes = Array.prototype.slice.call(layer.querySelectorAll("[data-cl-id]"));
+  var indexed = nodes.map(function (el) {
+    var id = el.getAttribute("data-cl-id");
+    var timing = DATA.items.filter(function (t) { return t.id === id; })[0];
+    return { el: el, start: timing ? timing.start_ms : 0, end: timing ? timing.end_ms : 0 };
+  });
+  function render(t) {
+    var ms = Math.max(0, Number(t || 0) * 1000);
+    for (var i = 0; i < indexed.length; i++) {
+      var on = ms >= indexed[i].start && ms < indexed[i].end;
+      indexed[i].el.classList.toggle("cl-on", on);
+    }
+  }
+  window.__cutline = { version: 1, data: DATA, render: render };
+  function fromTimeline() {
+    try {
+      var tls = window.__timelines || {};
+      var main = tls.main || tls[Object.keys(tls)[0]];
+      if (main && typeof main.time === "function") render(main.time());
+    } catch (err) { /* player may not be ready yet */ }
+  }
+  render(0);
+  if (window.gsap && window.gsap.ticker) window.gsap.ticker.add(fromTimeline);
+  setInterval(fromTimeline, 100);
+})();
+</script>
+<!-- cutline:end layer -->
+</body>
+</html>

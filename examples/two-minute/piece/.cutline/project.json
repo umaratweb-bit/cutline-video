@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "two-minute",
+  "engine": "hyperframes",
+  "entry": "index.html",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_ms": 119520
+  },
+  "audio": "assets/vo.mp3",
+  "script": "script.txt",
+  "safe_area": {
+    "top": 54,
+    "right": 64,
+    "bottom": 54,
+    "left": 64
+  }
+}

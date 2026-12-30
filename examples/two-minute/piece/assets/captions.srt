@@ -1,0 +1,95 @@
+1
+00:00:00,000 --> 00:00:02,376
+Every video edit starts the same way.
+
+2
+00:00:02,696 --> 00:00:06,224
+Render, wait, watch, wince, and repeat.
+
+3
+00:00:06,544 --> 00:00:11,392
+The timeline hides behind a progress bar, and most of that time is spent guessing.
+
+4
+00:00:11,712 --> 00:00:17,424
+What if you could inspect the cut, fix the caption, and prove the sync without rendering a single frame?
+
+5
+00:00:17,974 --> 00:00:20,902
+A video is already a set of instructions.
+
+6
+00:00:21,222 --> 00:00:26,454
+A composition, a duration, a handful of motion tweens, and one audio track.
+
+7
+00:00:26,774 --> 00:00:29,966
+Cutline treats those instructions as the source of truth.
+
+8
+00:00:30,286 --> 00:00:37,030
+It keeps a sidecar state, indexes every scene and tween, and asks the engine for stills, never a movie.
+
+9
+00:00:37,350 --> 00:00:40,974
+No silent drift, and no guessing which line moved the frame.
+
+10
+00:00:41,524 --> 00:00:44,548
+Speech becomes a word grid with real timestamps.
+
+11
+00:00:44,868 --> 00:00:52,164
+Captions are grouped into short, readable cues, then a managed layer writes them into the composition between explicit markers.
+
+12
+00:00:52,484 --> 00:00:55,028
+Pop-ups anchor to the words that trigger them.
+
+13
+00:00:55,348 --> 00:01:03,004
+Before anything is saved, geometry checks the boxes, so a caption and a callout cannot quietly land on the same pixels.
+
+14
+00:01:03,324 --> 00:01:08,916
+At any millisecond, the agent can ask what is active and get the exact code line behind it.
+
+15
+00:01:09,466 --> 00:01:15,658
+When a person sees something the agent cannot, they stop the frame, circle the problem, and leave a note.
+
+16
+00:01:15,978 --> 00:01:21,858
+The inspector turns that gesture into composition coordinates and a time rounded to one tenth of a second.
+
+17
+00:01:22,178 --> 00:01:26,906
+The agent reads the note, edits the state, and the managed layer is rebuilt.
+
+18
+00:01:27,226 --> 00:01:31,450
+Every applied change is guarded by hashes, and one click undoes it.
+
+19
+00:01:31,770 --> 00:01:35,106
+Nothing is lost, and nothing is overwritten in the dark.
+
+20
+00:01:35,656 --> 00:01:41,176
+Only when the checks are clean, and a human has approved the cut, does the render command unlock.
+
+21
+00:01:41,496 --> 00:01:45,120
+The video is the last artifact, not the workspace.
+
+22
+00:01:45,440 --> 00:01:51,728
+Fewer loops, faster fixes, and an edit that stays legible to the agent and to the person holding the pen.
+
+23
+00:01:52,048 --> 00:01:55,960
+The edit becomes a conversation with evidence, not a slot machine.
+
+24
+00:01:56,280 --> 00:01:59,520
+Inspect, correct, prove, then render.

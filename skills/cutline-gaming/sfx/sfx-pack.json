@@ -1,0 +1,145 @@
+{
+  "name": "cutline-gaming-sfx",
+  "version": 1,
+  "license": "CC0-1.0 (synthesized for Cutline; no third-party samples)",
+  "aliases": {
+    "boom": "vine-boom",
+    "vineboom": "vine-boom",
+    "vine_boom": "vine-boom",
+    "hit": "impact",
+    "thud": "impact",
+    "swoosh": "whoosh",
+    "scratch": "record-scratch",
+    "trombone": "sad-trombone",
+    "wah": "sad-trombone",
+    "bell": "ding",
+    "win": "ding",
+    "build": "riser",
+    "crt": "glitch",
+    "static": "glitch"
+  },
+  "sounds": [
+    {
+      "name": "vine-boom",
+      "file": "vine-boom.mp3",
+      "duration_ms": 1350,
+      "mood": "heavy sub-bass boom; the classic 'vine boom' hit on a reveal, cut or punchline",
+      "tags": [
+        "boom",
+        "vine-boom",
+        "sub",
+        "punchline"
+      ]
+    },
+    {
+      "name": "impact",
+      "file": "impact.mp3",
+      "duration_ms": 550,
+      "mood": "tight punchy thud for hits, kills, landings and hard cuts",
+      "tags": [
+        "hit",
+        "impact",
+        "thud",
+        "cut"
+      ]
+    },
+    {
+      "name": "boom-short",
+      "file": "boom-short.mp3",
+      "duration_ms": 400,
+      "mood": "short low boom for beat hits without the long tail",
+      "tags": [
+        "boom",
+        "beat",
+        "hit"
+      ]
+    },
+    {
+      "name": "whoosh",
+      "file": "whoosh.mp3",
+      "duration_ms": 620,
+      "mood": "fast air sweep for whip pans, speed ramps and transitions",
+      "tags": [
+        "whoosh",
+        "transition",
+        "swoosh"
+      ]
+    },
+    {
+      "name": "record-scratch",
+      "file": "record-scratch.mp3",
+      "duration_ms": 500,
+      "mood": "record scratch for 'wait, what?' freeze moments",
+      "tags": [
+        "scratch",
+        "record-scratch",
+        "stop"
+      ]
+    },
+    {
+      "name": "sad-trombone",
+      "file": "sad-trombone.mp3",
+      "duration_ms": 1840,
+      "mood": "descending 'wah wah wah wahhh' for a fail",
+      "tags": [
+        "trombone",
+        "sad-trombone",
+        "fail"
+      ]
+    },
+    {
+      "name": "fail",
+      "file": "fail.mp3",
+      "duration_ms": 720,
+      "mood": "short two-note fail sting",
+      "tags": [
+        "fail",
+        "wah-wah"
+      ]
+    },
+    {
+      "name": "ding",
+      "file": "ding.mp3",
+      "duration_ms": 950,
+      "mood": "bright bell ding for a good reveal or correct play",
+      "tags": [
+        "ding",
+        "bell",
+        "win"
+      ]
+    },
+    {
+      "name": "pop",
+      "file": "pop.mp3",
+      "duration_ms": 160,
+      "mood": "tiny pop for text / badge landings",
+      "tags": [
+        "pop",
+        "text",
+        "ui"
+      ]
+    },
+    {
+      "name": "riser",
+      "file": "riser.mp3",
+      "duration_ms": 1250,
+      "mood": "rising noise riser into a drop or payoff",
+      "tags": [
+        "riser",
+        "build",
+        "drop"
+      ]
+    },
+    {
+      "name": "glitch",
+      "file": "glitch.mp3",
+      "duration_ms": 420,
+      "mood": "digital glitch stutter for glitch transitions and CRT intros",
+      "tags": [
+        "glitch",
+        "crt",
+        "static"
+      ]
+    }
+  ]
+}

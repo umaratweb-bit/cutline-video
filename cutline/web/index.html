@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cutline Inspector</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<header id="topbar">
+  <div class="brand-block">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">cutline</span>
+    <span id="project-name" class="project-name">loading…</span>
+    <span id="engine-badge" class="badge">—</span>
+    <span id="canvas-spec" class="muted small"></span>
+  </div>
+  <div class="transport">
+    <button id="btn-step-back" class="btn icon-btn" title="Back 0.1s (←)">−0.1s</button>
+    <button id="btn-play" class="btn primary" title="Play / pause (Space)">▶ Play</button>
+    <button id="btn-step-fwd" class="btn icon-btn" title="Forward 0.1s (→)">+0.1s</button>
+    <div class="time-readout" title="Playhead time (0.1 s display), exact milliseconds, composition frame">
+      <span id="time-display">0:00.0</span>
+      <span id="time-detail" class="muted small">0 ms · frame 0</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="btn-undo" class="btn" title="Undo the latest applied revision">Undo</button>
+    <button id="btn-visual-check" class="btn" title="Capture stills around cuts and check flash frames, transitions, and text layout">Visual check</button>
+    <button id="btn-check" class="btn" title="Run Cutline checks">Run check</button>
+    <button id="btn-apply" class="btn" title="Re-generate and inject the managed caption/overlay layer">Apply layer</button>
+    <button id="btn-help" class="btn ghost" title="Keyboard shortcuts and inspector help">?</button>
+  </div>
+</header>
+
+<main id="workspace">
+  <section id="stage-pane" aria-label="Stage">
+    <div id="stage-toolbar">
+      <div class="tool-group" role="group" aria-label="Annotation tools">
+        <button class="tool-btn is-active" data-tool="select" title="Select / move boxes (V)">Select <kbd>V</kbd></button>
+        <button class="tool-btn" data-tool="rect" title="Draw rectangle (R)">Rect <kbd>R</kbd></button>
+        <button class="tool-btn" data-tool="ellipse" title="Draw ellipse / circle (E)">Ellipse <kbd>E</kbd></button>
+        <button class="tool-btn" data-tool="arrow" title="Draw arrow (A)">Arrow <kbd>A</kbd></button>
+        <button class="tool-btn" data-tool="freehand" title="Draw freehand (F)">Freehand <kbd>F</kbd></button>
+      </div>
+      <div class="tool-group toggles">
+        <label title="Show managed caption/overlay boxes, issue markers and caption bounds"><input type="checkbox" id="chk-boxes" checked /> Boxes</label>
+        <label title="Show saved annotations on the stage"><input type="checkbox" id="chk-marks" checked /> Notes</label>
+        <label title="Show the title-safe guide"><input type="checkbox" id="chk-guides" /> Safe area</label>
+      </div>
+      <div class="tool-group zoom-group">
+        <button id="btn-zoom-out" class="btn small-btn" title="Zoom out">−</button>
+        <button id="btn-zoom-fit" class="btn small-btn" title="Fit stage to window">Fit</button>
+        <button id="btn-zoom-in" class="btn small-btn" title="Zoom in">+</button>
+        <span id="zoom-label" class="muted small">100%</span>
+      </div>
+    </div>
+    <div id="stage-scroll">
+      <div id="stage-frame">
+        <div id="stage-scale">
+          <iframe id="piece-frame" title="Piece preview" scrolling="no"></iframe>
+          <img id="remotion-still" alt="Composition still" hidden />
+          <svg id="overlay-svg" xmlns="http://www.w3.org/2000/svg" aria-label="Annotation overlay"></svg>
+        </div>
+        <div id="stage-message" hidden></div>
+      </div>
+    </div>
+    <div id="stage-status">
+      <span id="hover-readout" class="mono small">pointer: —</span>
+      <span id="tool-hint" class="small muted">Select: drag overlay boxes, click notes. Pick a tool to mark the frame.</span>
+      <span id="stage-note" class="small"></span>
+    </div>
+  </section>
+
+  <aside id="sidebar" aria-label="Inspector panels">
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" data-tab="context" role="tab">Context</button>
+      <button class="tab" data-tab="notes" role="tab">Notes <span id="notes-count" class="tab-badge">0</span></button>
+      <button class="tab" data-tab="layers" role="tab">Layers</button>
+      <button class="tab" data-tab="issues" role="tab">Issues <span id="issues-badge" class="tab-badge">–</span></button>
+    </nav>
+    <div class="tab-panels">
+      <section id="tab-context" class="tab-panel is-active" role="tabpanel"></section>
+      <section id="tab-notes" class="tab-panel" role="tabpanel"></section>
+      <section id="tab-layers" class="tab-panel" role="tabpanel"></section>
+      <section id="tab-issues" class="tab-panel" role="tabpanel"></section>
+    </div>
+  </aside>
+</main>
+
+<footer id="timeline-pane" aria-label="Timeline">
+  <div id="timeline-head">
+    <div class="timeline-title">Timeline</div>
+    <div class="timeline-legend">
+      <span class="legend"><i class="swatch swatch-scene"></i>scenes</span>
+      <span class="legend"><i class="swatch swatch-caption"></i>captions</span>
+      <span class="legend"><i class="swatch swatch-overlay"></i>overlays</span>
+      <span class="legend"><i class="swatch swatch-note"></i>notes</span>
+    </div>
+    <div class="timeline-zoom">
+      <span class="muted small">zoom</span>
+      <button id="tl-zoom-out" class="btn small-btn" title="Zoom timeline out">−</button>
+      <span id="tl-zoom-label" class="muted small">1×</span>
+      <button id="tl-zoom-in" class="btn small-btn" title="Zoom timeline in">+</button>
+    </div>
+  </div>
+  <div id="timeline-body">
+    <div id="tl-labels">
+      <div class="tl-row-label h-ruler"></div>
+      <div class="tl-row-label h-scenes">Scenes</div>
+      <div class="tl-row-label h-captions">Captions</div>
+      <div class="tl-row-label h-overlays">Overlays</div>
+      <div class="tl-row-label h-notes">Notes</div>
+    </div>
+    <div id="tl-scroll">
+      <div id="tl-inner">
+        <div id="tl-ruler" class="tl-row h-ruler"></div>
+        <div id="track-scenes" class="tl-row tl-track h-scenes"></div>
+        <div id="track-captions" class="tl-row tl-track h-captions"></div>
+        <div id="track-overlays" class="tl-row tl-track h-overlays"></div>
+        <div id="track-annotations" class="tl-row tl-track h-notes"></div>
+        <div id="tl-playhead" aria-hidden="true"><span class="tl-playhead-grip"></span></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog id="source-dialog">
+  <div class="dialog-head">
+    <strong id="source-title">Source</strong>
+    <button id="source-close" class="btn small-btn">Close</button>
+  </div>
+  <pre id="source-content" class="source-code"></pre>
+</dialog>
+
+<dialog id="help-dialog">
+  <div class="dialog-head">
+    <strong>Cutline inspector</strong>
+    <button id="help-close" class="btn small-btn">Close</button>
+  </div>
+  <div class="help-body">
+    <p><strong>Scrub</strong> the timeline, or use <kbd>Space</kbd> to play. <kbd>←</kbd>/<kbd>→</kbd> step 0.1 s; hold <kbd>Shift</kbd> for 1 s; <kbd>Alt</kbd> steps one composition frame.</p>
+    <p><strong>Mark a defect:</strong> pick Rect, Ellipse, Arrow, or Freehand and drag on the stage. Coordinates are saved in composition pixels; the timestamp is saved at exact milliseconds (1/1000 s) with the composition frame number. Type a note and save. The agent can read it with <code>cutline notes list --json</code>.</p>
+    <p><strong>Fix overlaps:</strong> in Select mode drag an overlay box to move it. Use the Layers tab to edit caption text/timing and overlay text/timing/box, or nudge by 8 px. Collisions are blocked unless you choose to keep them.</p>
+    <p><strong>Check and undo:</strong> Run check re-runs deterministic checks. <strong>Visual check</strong> captures stills around every cut (it never renders a video) and finds blank flash frames, abrupt or broken transitions, overlapping text, and clipped elements. Undo restores the last applied revision after verifying file hashes. <strong>Apply layer</strong> re-injects managed captions/overlays/transitions into the composition HTML.</p>
+    <p>All edits are saved through the same sidecar as the CLI; Reload is safe and every applied change is logged in revision history. Cutline never renders video.</p>
+  </div>
+</dialog>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script src="/static/geometry.js"></script>
+<script src="/static/timeline.js"></script>
+<script src="/static/annotate.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
